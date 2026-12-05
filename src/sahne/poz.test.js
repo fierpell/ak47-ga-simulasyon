@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { acilisPozu, easeInOutCubic, montajKaymasi, pozlariHesapla, ustelKatsayi } from './poz.js'
+import { acilisPozu, easeInOutCubic, montajKaymasi, patlatmaPozu, pozlariHesapla, ustelKatsayi, yayNoktasi } from './poz.js'
 import { masaKonumlari } from './masa.js'
+import { etiketYerlestir } from './etiketler.js'
 
 const dinlenme = [
   [0, 0, 0],
@@ -140,5 +141,48 @@ describe('hareket yardimcilari', () => {
     expect(ustelKatsayi(0.1, 0)).toBe(1)
     expect(acilisPozu(dinlenme[0], masa[0], 0, 0, 3)).toEqual(dinlenme[0])
     expect(acilisPozu(dinlenme[2], masa[2], 1, 2, 3)).toEqual(masa[2])
+  })
+
+  it('patlatma pozu: 0 oraninda dinlenmede, 1 oraninda eksen boyunca acilir', () => {
+    expect(patlatmaPozu([10, 20, 0], 'muzzle_brake', 100, 0)).toEqual([10, 20, 0])
+    const acik = patlatmaPozu([10, 20, 0], 'muzzle_brake', 100, 1)
+    expect(acik[0]).toBeGreaterThan(40)
+    expect(acik[1]).toBe(20)
+    expect(patlatmaPozu([10, 20, 0], 'receiver', 100, 1)).toEqual([10, 20, 0])
+  })
+
+  it('yay noktasi uclarda bas/son ve ortada yukselir', () => {
+    expect(yayNoktasi([0, 0, 0], [100, 0, 0], 25, 0)).toEqual([0, 0, 0])
+    expect(yayNoktasi([0, 0, 0], [100, 0, 0], 25, 1)).toEqual([100, 0, 0])
+    const orta = yayNoktasi([0, 0, 0], [100, 0, 0], 25, 0.5)
+    expect(orta[0]).toBeCloseTo(50, 5)
+    expect(orta[1]).toBeCloseTo(25, 5)
+  })
+})
+
+describe('etiketYerlestir', () => {
+  it('ayni noktaya yigilan ust etiketleri cakismadan ayirir', () => {
+    const ogeler = Array.from({ length: 6 }, (_, i) => ({
+      indeks: i,
+      ax: 500 + i * 2,
+      ay: 300,
+      ustMu: true,
+      serbest: false,
+    }))
+    const sonuc = etiketYerlestir(ogeler, {
+      en: 1280,
+      yuk: 720,
+      minAralik: 28,
+      kenarSol: 40,
+      kenarSag: 1240,
+      ustRayY: 220,
+      altRayY: 460,
+    })
+    const xs = Array.from(sonuc.values())
+      .map((v) => v.lx)
+      .sort((a, b) => a - b)
+    for (let i = 1; i < xs.length; i++) {
+      expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(26)
+    }
   })
 })

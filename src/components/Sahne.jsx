@@ -1,23 +1,9 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { useProgress } from '@react-three/drei'
 import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import TufekModeli from './TufekModeli.jsx'
 import { Arkaplan } from '../sahne/Ortam.jsx'
-
-function Yukleniyor() {
-  const { progress, active } = useProgress()
-  if (!active) return null
-  return (
-    <div className="sahne-ust yukleniyor">
-      <div className="yukleme-cubugu">
-        <span style={{ width: `${progress}%` }} />
-      </div>
-      <p>Model yükleniyor… %{Math.round(progress)}</p>
-    </div>
-  )
-}
 
 function useAzHareket() {
   const [azHareket, setAzHareket] = useState(
@@ -32,41 +18,66 @@ function useAzHareket() {
   return azHareket
 }
 
-export default function Sahne({ tip, adimlar, ilerleme, ipucu, secili = null }) {
+export default function Sahne({
+  tip,
+  adimlar,
+  ilerleme,
+  secili = null,
+  odakParca = null,
+  onParcaSec,
+  tema = 'valorant',
+  kaplama = 'orijinal',
+  patlatma = 0,
+  kameraAci = 'oto',
+  kameraTetik = 0,
+  otoDonus = true,
+  etiketModu = 'akilli',
+  sonucVar = false,
+  panelPay,
+  parcaOdakTetik = 0,
+}) {
   const katman = useRef(null)
   const azHareket = useAzHareket()
+
   return (
     <div className="sahne">
       <Canvas
         flat
         dpr={[1, 2]}
-        camera={{ fov: 38, position: [0, 0, 1000] }}
-        gl={{ antialias: false, powerPreference: 'high-performance' }}
+        camera={{ fov: 35, position: [0, 0, 1000] }}
+        gl={{ antialias: true, powerPreference: 'high-performance' }}
+        onPointerMissed={() => onParcaSec?.(null)}
       >
-        <Arkaplan />
+        <Arkaplan tema={tema} />
         <Suspense fallback={null}>
           <TufekModeli
             tip={tip}
             adimlar={adimlar}
             ilerleme={ilerleme}
             secili={secili}
+            odakParca={odakParca}
+            onParcaSec={onParcaSec}
             azHareket={azHareket}
             katman={katman}
+            tema={tema}
+            kaplama={kaplama}
+            patlatma={patlatma}
+            kameraAci={kameraAci}
+            kameraTetik={kameraTetik}
+            otoDonus={otoDonus}
+            etiketModu={etiketModu}
+            sonucVar={sonucVar}
+            panelPay={panelPay}
+            parcaOdakTetik={parcaOdakTetik}
           />
         </Suspense>
         <EffectComposer multisampling={4} enableNormalPass={false}>
-          <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.15} intensity={0.9} radius={0.72} />
+          <Bloom mipmapBlur luminanceThreshold={1.32} luminanceSmoothing={0.26} intensity={0.42} radius={0.5} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          <Vignette offset={0.28} darkness={0.75} />
+          <Vignette offset={0.38} darkness={0.36} />
         </EffectComposer>
       </Canvas>
-      <div ref={katman} style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }} />
-      <Yukleniyor />
-      {ipucu && (
-        <div className="sahne-ust ipucu">
-          <p>Parametreleri seçip Çalıştır'a basın</p>
-        </div>
-      )}
+      <div ref={katman} className="sahne-katman" />
     </div>
   )
 }

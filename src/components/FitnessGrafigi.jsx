@@ -71,8 +71,8 @@ export default function FitnessGrafigi({ gecmis, secili, onSec, anahtar }) {
       >
         <defs>
           <linearGradient id="alan-dolgu" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#10b981" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="0%" style={{ stopColor: 'var(--vurgu)', stopOpacity: 0.36 }} />
+            <stop offset="100%" style={{ stopColor: 'var(--vurgu)', stopOpacity: 0 }} />
           </linearGradient>
         </defs>
         {yEtiket.map((v) => (

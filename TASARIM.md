@@ -152,3 +152,12 @@ Kaynak: `kaynak/ak-47_kalashnikov_assault_rifle.glb` (Sketchfab, CC-BY). Koordin
 | -84.4, 86.2, -0.1 | 16 | pistol_grip |
 
 Tabloda olmayan küçük adalar (perçin, vida) en yakın eşlenmiş adanın parçasına verilir (mesafe: ada merkezinin eşlenmiş adanın sınır kutusuna uzaklığı; eşitlikte küçük kutu).
+
+## 7. V2 Vitrin ve İnceleme Yükseltmesi (`feat/inspect-ui`)
+- **Stüdyo Sahnesi (`src/sahne/Ortam.jsx`, `src/sahne/temalar.js`):** İnternetsiz prosedürel bokeh/mimari arka plan dokusu (dithering ile bantsız), 8 panelli HDR benzeri `Lightformer` softbox + rim light ortam haritası, yumuşak spot hale ve `Sparkles` toz partikülleri. Üç değiştirilebilir atmosfer teması: *Valorant Gece*, *CS2 Cephanelik* ve *Zümrüt Lab*.
+- **Kaplama Varyantları:** Orijinal PBR dokular (`anisotropy` ve `normalScale` iyileştirilmiş) bozulmadan dört yüzey önayarı: *Klasik AK-47*, *Reaver Gece*, *Taktik Mat* ve *Kraliyet Pirinç*.
+- **Dinamik Hero Kamera (`src/sahne/kamera.js`):** Tüfek-özel (`tufekKutu`), patlatılmış (`patlatma`) ve tam tezgâh (`sinir`) sınır kutuları ayrı hesaplanır; açık yan panellerin kapladığı piksel alanı telafi edilerek silah daima görünür alanın merkezinde büyük kadrajlanır. Altı açı önayarı (*Oto*, *Vitrin*, *Tezgâh*, *Mekanizma*, *Namlu*, *Üst*) ve `R` ile sıfırlama.
+- **Patlatılmış Görünüm & Eğri Oklar (`src/sahne/poz.js`, `src/components/TufekModeli.jsx`):** `PATLATMA_OFSET` vektörleriyle 21 parçanın gerçek eksenlerinde %0–100 açılması ve eksen kılavuz çizgileri (`E` kısayolu). Aktif montaj/söküm adımlarında parabolik kesikli 3D ok, nabızlı hedef yuvası halkası ve uçan adım etiketi.
+- **Çakışmasız Etiketleme (`src/sahne/etiketler.js`):** Pool Adjacent Violators (PAVA) 1D çözücü ile üst/alt raylarda çakışmasız numaralı rozetler ve ince SVG lider çizgileri (*Akıllı / Tümü / Hata / Gizli*).
+- **İnceleme HUD & Parça Kartı (`VitrinBaslik.jsx`, `VitrinCubugu.jsx`, `ParcaKarti.jsx`):** Tam ekran *İncele* modu (`H` / `Esc`), açılıp kapanabilen yarı saydam cam paneller, 3D parçaya tıklayınca teknik özellik/GA atama kartı ve yakınlaşma, kıyaslama özet kararı. Yerel `@fontsource/barlow-condensed` + `@fontsource/dm-sans` fontları ve satır içi SVG favicon.
+

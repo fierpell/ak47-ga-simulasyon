@@ -12,13 +12,31 @@ const YONLER = {
 
 let onbellek = null
 
-function materyalleriAyir(nesne) {
+function dokuyuIyilestir(doku, anizotropi) {
+  if (!doku) return
+  if (doku.anisotropy < anizotropi) {
+    doku.anisotropy = anizotropi
+    doku.needsUpdate = true
+  }
+}
+
+function materyalleriAyir(nesne, anizotropi) {
   const kopyalar = new Map()
   const liste = []
   nesne.traverse((alt) => {
     if (!alt.isMesh) return
+    alt.castShadow = true
+    alt.receiveShadow = true
     if (!kopyalar.has(alt.material)) {
       const kopya = alt.material.clone()
+      dokuyuIyilestir(kopya.map, anizotropi)
+      dokuyuIyilestir(kopya.normalMap, anizotropi)
+      dokuyuIyilestir(kopya.roughnessMap, anizotropi)
+      dokuyuIyilestir(kopya.metalnessMap, anizotropi)
+      if (kopya.normalScale) kopya.normalScale.set(1.18, 1.18)
+      kopya.userData.bazRenk = kopya.color ? kopya.color.clone() : null
+      kopya.userData.bazPuruz = kopya.roughness ?? 1
+      kopya.userData.bazMetal = kopya.metalness ?? 0
       kopyalar.set(alt.material, kopya)
       liste.push(kopya)
     }
@@ -27,9 +45,10 @@ function materyalleriAyir(nesne) {
   return liste
 }
 
-export function modeliHazirla(scene) {
+export function modeliHazirla(scene, maxAnizotropi = 8) {
   if (onbellek && onbellek.scene === scene) return onbellek
 
+  const anizotropi = Math.min(8, Math.max(1, maxAnizotropi))
   scene.updateMatrixWorld(true)
   const grup = new Group()
   const parcalar = PARCALAR.map((p) => {
@@ -37,7 +56,7 @@ export function modeliHazirla(scene) {
     grup.attach(nesne)
     const meshler = []
     nesne.traverse((alt) => alt.isMesh && meshler.push(alt))
-    return { nesne, meshler, materyaller: materyalleriAyir(nesne) }
+    return { nesne, meshler, materyaller: materyalleriAyir(nesne, anizotropi) }
   })
   grup.updateMatrixWorld(true)
 
@@ -51,24 +70,33 @@ export function modeliHazirla(scene) {
   })
 
   const tufekMerkez = tufekKutu.getCenter(new Vector3())
-  const boy = tufekKutu.getSize(new Vector3()).x
-  const bosluk = boy * 0.02
+  const tufekBoyut = tufekKutu.getSize(new Vector3())
+  const boy = tufekBoyut.x
+  const bosluk = boy * 0.022
   const masa = masaKonumlari({
     boyutlar: parcalar.map((p) => [p.boyut.x, p.boyut.y, p.boyut.z]),
     merkezX: tufekMerkez.x,
-    ustY: tufekKutu.min.y - boy * 0.03,
+    ustY: tufekKutu.min.y - boy * 0.038,
     z: tufekMerkez.z,
-    satirGenisligi: boy * 1.2,
+    satirGenisligi: boy * 1.34,
     bosluk,
-    satirAraligi: boy * 0.07,
+    satirAraligi: boy * 0.052,
   })
 
+  const masaKutu = new Box3()
   const sinir = tufekKutu.clone()
   masa.forEach((m, i) => {
     const yarim = new Vector3(parcalar[i].boyut.x, parcalar[i].boyut.y, parcalar[i].boyut.z).multiplyScalar(0.5)
-    sinir.expandByPoint(new Vector3(m[0], m[1], m[2]).sub(yarim))
-    sinir.expandByPoint(new Vector3(m[0], m[1], m[2]).add(yarim))
+    const alt = new Vector3(m[0], m[1], m[2]).sub(yarim)
+    const ust = new Vector3(m[0], m[1], m[2]).add(yarim)
+    masaKutu.expandByPoint(alt)
+    masaKutu.expandByPoint(ust)
+    sinir.expandByPoint(alt)
+    sinir.expandByPoint(ust)
   })
+
+  const patlatmaKutu = tufekKutu.clone()
+  patlatmaKutu.expandByVector(new Vector3(boy * 0.24, boy * 0.22, boy * 0.14))
 
   onbellek = {
     scene,
@@ -76,10 +104,15 @@ export function modeliHazirla(scene) {
     parcalar,
     boy,
     bosluk,
+    tufekKutu,
+    tufekBoyut,
+    patlatmaKutu,
+    masaKutu,
     sinir,
     masa,
     masaAlt: sinir.min.y,
-    zemin: sinir.min.y - boy * 0.03,
+    zemin: sinir.min.y - boy * 0.032,
+    vitrinZemin: tufekKutu.min.y - boy * 0.095,
     dinlenme: parcalar.map((p) => [p.merkez.x, p.merkez.y, p.merkez.z]),
     yonler: PARCALAR.map((p) => YONLER[p.yon]),
     tufekMerkez,

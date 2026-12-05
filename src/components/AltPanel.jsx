@@ -3,18 +3,17 @@ import { AnimatePresence, motion } from 'motion/react'
 import FitnessGrafigi from './FitnessGrafigi.jsx'
 import LogTablosu from './LogTablosu.jsx'
 import KiyasTablosu from './KiyasTablosu.jsx'
-import { giris } from './giris.js'
 
 const SEKMELER = [
-  { anahtar: 'grafik', etiket: 'Grafik' },
-  { anahtar: 'log', etiket: 'Log' },
-  { anahtar: 'kiyas', etiket: 'Kıyas' },
+  { anahtar: 'grafik', etiket: 'Fitness Grafiği' },
+  { anahtar: 'log', etiket: 'İterasyon Logu' },
+  { anahtar: 'kiyas', etiket: 'Kıyaslama' },
 ]
 
 const ATIF_ADRESI =
   'https://sketchfab.com/3d-models/ak-47-kalashnikov-assault-rifle-f73faf9b45114f6983433fba1ebf3c93'
 
-const yukseklikHesapla = () => Math.round(Math.min(300, Math.max(180, window.innerHeight * 0.26)))
+const yukseklikHesapla = () => Math.round(Math.min(310, Math.max(190, window.innerHeight * 0.3)))
 
 function useYukseklik() {
   const [yukseklik, setYukseklik] = useState(yukseklikHesapla)
@@ -26,35 +25,50 @@ function useYukseklik() {
   return yukseklik
 }
 
-export default function AltPanel({ tip, kayit, iterasyon, onIterasyon, kiyas, onTemizle, acik, onAcik, calismaNo }) {
-  const [sekme, setSekme] = useState('grafik')
+export default function AltPanel({
+  tip,
+  kayit,
+  iterasyon,
+  onIterasyon,
+  kiyas,
+  onTemizle,
+  acik,
+  onAcik,
+  sekme,
+  onSekme,
+  calismaNo,
+}) {
   const yukseklik = useYukseklik()
   const sonuc = kayit?.sonuc ?? null
 
   const sekmeSec = (anahtar) => {
-    setSekme(anahtar)
+    if (acik && sekme === anahtar) {
+      onAcik(false)
+      return
+    }
+    onSekme(anahtar)
     onAcik(true)
   }
 
   return (
-    <motion.section className="cekmece" {...giris(4)}>
+    <section className={acik ? 'cekmece acik' : 'cekmece'}>
       <div className="cekmece-bar">
         <button
           type="button"
           className="cekmece-ac"
           aria-expanded={acik}
-          aria-label={acik ? 'Çekmeceyi kapat' : 'Çekmeceyi aç'}
+          aria-label={acik ? 'Analiz panelini kapat' : 'Analiz panelini aç'}
           onClick={() => onAcik(!acik)}
         >
           <motion.svg
             viewBox="0 0 16 16"
-            width="16"
-            height="16"
+            width="14"
+            height="14"
             animate={{ rotate: acik ? 180 : 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.22 }}
             aria-hidden="true"
           >
-            <path d="M3 10.5l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M3 10.5l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
           </motion.svg>
         </button>
         <div className="cekmece-sekmeler" role="tablist">
@@ -70,17 +84,24 @@ export default function AltPanel({ tip, kayit, iterasyon, onIterasyon, kiyas, on
                 onClick={() => sekmeSec(s.anahtar)}
               >
                 {s.etiket}
+                {s.anahtar === 'kiyas' && kiyas.length > 0 && <span className="sekme-sayi">{kiyas.length}</span>}
                 {secili && <motion.span layoutId="cekmece-cizgi" className="cekmece-cizgi" />}
               </button>
             )
           })}
         </div>
+        <div className="alt-kisayollar" aria-hidden="true">
+          <span><kbd>Space</kbd> Oynat</span>
+          <span><kbd>E</kbd> Patlat</span>
+          <span><kbd>H</kbd> İncele</span>
+          <span><kbd>R</kbd> Sıfırla</span>
+        </div>
         <p className="atif">
-          Model: AK-47 Kalashnikov Assault Rifle, Harri Snellman (rivetech),{' '}
+          AK-47 · Harri Snellman,{' '}
           <a href={ATIF_ADRESI} target="_blank" rel="noreferrer">
             Sketchfab
-          </a>
-          , CC BY 4.0
+          </a>{' '}
+          (CC BY 4.0)
         </p>
       </div>
       <AnimatePresence initial={false}>
@@ -88,10 +109,10 @@ export default function AltPanel({ tip, kayit, iterasyon, onIterasyon, kiyas, on
           <motion.div
             key="govde"
             className="cekmece-govde"
-            initial={{ height: 0 }}
-            animate={{ height: yukseklik }}
-            exit={{ height: 0 }}
-            transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+            initial={{ height: 0, opacity: 0.4 }}
+            animate={{ height: yukseklik, opacity: 1 }}
+            exit={{ height: 0, opacity: 0.4 }}
+            transition={{ duration: 0.28, ease: [0.2, 0.7, 0.2, 1] }}
           >
             <div className="cekmece-icerik" style={{ height: yukseklik }} key={sekme}>
               {sekme === 'grafik' && (
@@ -110,6 +131,6 @@ export default function AltPanel({ tip, kayit, iterasyon, onIterasyon, kiyas, on
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.section>
+    </section>
   )
 }
