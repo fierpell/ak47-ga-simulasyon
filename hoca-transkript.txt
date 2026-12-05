@@ -1,0 +1,263 @@
+[00:00] Finale artı izin kuvvami vereceğim buraya bak.
+[00:04] Anlatacağım, dur ben de bu parayı mümkün değil.
+[00:06] Yeni geldi aklıma, o şey geldi aklıma
+[00:08] sıralama, çanta değince
+[00:10] Hocam benim örneğim burada benziyorlar
+[00:12] Az öyle düşünüyoruz ki
+[00:14] Orada simülaz ne düşünüyorsun oğlum?
+[00:16] Gerçek silah buluyor
+[00:18] Onun sökümleti hakkında ağır silahlar var ya
+[00:20] Onlardan olsun
+[00:22] Bu şey
+[00:24] 12 ilgörç olmasın
+[00:26] Ağır silah
+[00:28] karamalı maramalı bir şeyler. Onların aparatı çok olan bir şey bulun.
+[00:31] Tereplerin silahı farklı olacak tabi.
+[00:33] Onların malzemelerini listeliyorsunuz. İminasyon şeklinde.
+[00:36] Alkırtmayı işte parametre yöneticilerden sonra çalışır diyorsun, tık tık tık tık tık tık.
+[00:40] Senin belirlediğin parametre göre 1-2-3-5-3 numarayı çizip şöyle ok çizecek.
+[00:44] Şu malzemeleri koy diye, şöyle çıkacak.
+[00:46] Sen artık onu belirlen. Modül modül yap, birinci aşama, ikinci aşama, yüce aşama.
+[00:51] Her aşamada birden fazla malzeme olabilir, bir tane de olabilir.
+[00:54] Birden fazla malzeme olan yer, senin orda hangisinin seçmesi gerektiğini genellikle algoritma iterasyon yaparken karayacak, bulacak, ısısından göre tamam mı?
+[01:02] Hocam fonksiyonu ne olacak burda?
+[01:05] Sen bu.
+[01:06] Ama belli bir inşaat olmayacak mı?
+[01:08] Onur işte yani. Sözümünün için problemi ne olur. Ona bir vereneği olmadığı yer.
+[01:12] Belirli bir süre içerisinde yapmayacağız.
+[01:14] Önceye gerek yok.
+[01:15] Buna yani?
+[01:16] Genellikle aslında 10 sayıda bulur hemen, en geç.
+[01:18] 15 sayıda bulur.
+[01:19] Hocam en uygun ekipmanları bularsa ister.
+[01:21] En uygun ekipmanı değil.
+[01:23] hepsini kullanacağız.
+[01:25] Bu hoduk parçaları dağılmış silahın
+[01:29] en çabuk
+[01:31] hangi malzemeyle takılmasından sonra
+[01:33] hangi malzemeyle takılırsa
+[01:35] en çabuk bu silah
+[01:37] toparlanır.
+[01:39] Ve hangi tersini düşüneceğiz.
+[01:41] Hangi malzemeleri sırayla çıkarırsam
+[01:43] hangi sırada çıkarırsam
+[01:45] bu silahı doğru ve en hızlı şekilde
+[01:47] tekrar parçalara ayıracağım.
+[01:49] alay edeceğim.
+[01:50] Ama fizika bir gerçek, asıl sebeşeyi değil.
+[01:52] Yinecek.
+[01:53] Onlar sizin eşiniz.
+[01:56] Sorunu anladınız mı?
+[01:57] İkisini de simüle, yani
+[02:02] takma ve sökme olarak
+[02:04] görelim.
+[02:05] Farklı parçalar dediniz ya.
+[02:07] Mesela bazılarında farklı parçalar var.
+[02:09] Silahlar denet 15'e bir tane malzeme olsun yani.
+[02:11] Tamam mı?
+[02:12] Hocam yani simülasyon yapacağız ama.
+[02:14] Yazılım olacak.
+[02:15] Tamam yani simülasyon bir alay yüzü olacak.
+[02:17] Evet, tabii.
+[02:18] Genetik algoritma parametleri belirleyeceksin.
+[02:20] Belirlediğin genetik alıp paraklısını böyle
+[02:22] run edeceksin
+[02:24] kordestimülasyon gerçekleşecek
+[02:26] takmak istediği zaman böyle
+[02:28] sökmek istediği zaman da
+[02:30] iki tane kabın olsun yukarıda
+[02:32] ikinci taba baktım sökecek
+[02:34] tam silah geldi
+[02:36] sökecek
+[02:38] bir modelleme de lazım
+[02:40] şu sırada söktü, şu sırada taktı diye
+[02:42] farklı varyasyonlarında tabii çalıştırdığımız zaman göreceğiz
+[02:44] paraklısıra değiştiriz
+[02:46] aa hocam buradan söktü
+[02:48] bu söküşte 10 saniye sürdü
+[02:50] Öbürste üçte yedi saniye sürdü, bu parametre daha iyi diyebilecez misiniz anladın?
+[02:55] Çok güzel, mühendisli program yani.
+[03:03] Hocam son destekler zaman.
+[03:05] İki hafta çok mu olur ya? Bir hafta yeter ya.
+[03:07] Zaten çok olur.
+[03:08] Otur, çarp, sen iki üç gün şey uğraşınlar.
+[03:10] Haftaya.
+[03:11] A2'nin puanı direkt sınavına gidecek günah.
+[03:16] Tabi.
+[03:18] Korarın kotlar uygulamasını değiştirdiğin parametlerini kendini yapacaksın.
+[03:24] Öyle yapmasını alıp yürütme bak.
+[03:27] Haftaya bu ödeye çok güzel olur.
+[03:28] Çok güzel oldu, kontrol eder misin?
+[03:34] Bak şimdi, izlesene şeye girdin.
+[03:36] İlgili çalışan bir günler neler var?
+[03:39] Haviyat sanmıyor.
+[03:41] Ders sistemleri falan filah.
+[03:43] Genetik ağırlıkma ile silah,
+[03:45] çökme takma, en kısa sürede yapan,
+[03:47] muza süre işini yapsın.
+[03:52] Bir adım öncesin.
+[03:54] Burada önemli olan, senin burada
+[03:56] işe işini çalışmasını anlamak.
+[03:58] Burada ne işe zamanı bularsın?
+[04:03] Önemli anlatmaya bir şey var mı ödevde?
+[04:05] Evet, en kısa sürede
+[04:07] en kısa sürede doğru olacak
+[04:09] en kısa sürede doğru yolda
+[04:11] parçanın dışı hareketi var
+[04:15] kitap yap, biri sökme olacak, biri takma olacak
+[04:17] parametleri değiştirdiğin zaman
+[04:21] yanlış ya da daha uzun süreli
+[04:23] ya da
+[04:25] şimdi senin bak düşün
+[04:27] daha iyi anlayasın diye bir yaşmana da yapın
+[04:29] on tane
+[04:31] on beş tane malzemeler olsun diye bu silah
+[04:33] değil mi?
+[04:35] işte beş tanesi şu girişte, üç tanesi burada kalan filan
+[04:37] Bunların hepsi gene olacak ya senden.
+[04:40] Bir iterasyon yaptın.
+[04:42] Silah şeyine öndü.
+[04:44] Bir şey var ya,
+[04:48] bir yazılım kuruklarında döner.
+[04:50] Hitaptan aldı, crottan aldı, chatten aldı,
+[04:52] botlarıyla birleştirdi.
+[04:54] Normal sil gibi görünmesi gereken
+[04:56] işte filin buyruğu arka taraf görünüyor.
+[04:58] Kafası, ayakları görünüyor falan.
+[05:00] Senin silahla öyle görünüyor.
+[05:02] Yanlış yaparsan tamam mı?
+[05:04] Ne olur? Silahın başını zorunda olur.
+[05:06] Ortadaki basmeleri ters döner.
+[05:08] Ama onlarda görelim yanlış parametre girdiğinizde.
+[05:11] Onlara entegre edecek ya.
+[05:14] Bunlar yanlış bile edemiştir. Çözümün üzerinde atlı.
+[05:16] Sizin ne gereken bilin mi?
+[05:17] Selam, selam.
+[05:22] Akif Ağabey.
+[05:24] Var mı sorunun konuyla ilgili sor?
+[05:31] Evet.
+[05:38] Yani şimdi şöyle konuslarınız olacak ama
+[05:40] hep mazeme edilip konusu burada olsun, burada olsun, burada olsun.
+[05:43] O zaman gerek kalkmayacak mısın?
+[05:44] Hep otomatikman öyle yerleşmiyorsun sen.
+[05:46] Hayır hocam.
+[05:47] Gidin sonra Akif'e kullanma.
+[05:51] Tamam başı kesin onu istersen.
+[05:53] Gerekli oluyorsan sonsuza.
+[05:54] Evet.
+[05:55] O parayı sürekli değiştir.
+[05:58] İşte o fitnisman için size kalmış.
+[06:01] Tamam mı?
+[06:02] Ama şu olmasın.
+[06:03] Hocam orayı sabitledim, orayı sabitledim, orayı sabitledim.
+[06:06] Şurada iki tane malzeme değişmesi vuruyor.
+[06:08] Sen zaten çözmüş umarım.
+[06:10] Olmaz.
+[06:11] Bu parçaların diziliş silahsı olabilir mi?
+[06:16] Mesela sizlerinle 3-4 tane parça koyabileceksin bir yerde.
+[06:20] Seçim yapabilir orada.
+[06:22] Onunla farklı silah üretmeyecek değil mi hocam?
+[06:24] Sen silahın diziliş şekli değiştirir.
+[06:26] Şimdi parametleri düzgün girmezsen ne olur?
+[06:35] Şarjörün olduğu yerde gezgülü arpacık gelebilir.
+[06:40] Havuzda oluşsun yani. O sorun değil, oluşmaz.
+[06:44] Serin fitne sonuçlarına göre uydu mu? Uyumadı. Onu sil.
+[06:47] İlerce nereye?
+[06:48] Ve onların kaydını lokla. Şöyle lokla.
+[06:53] Yani her bir malzemenin 15 tane indeksi var ya.
+[06:57] Onlarda sensibilatımı yaparken 1 numaralı indeks, 3 numaralı kutu yerleştiriyorum.
+[07:03] Bütün numarası x 500 noktada yerleşti gibi görelim onu da.
+[07:06] Anladın mı?
+[07:07] Heliterasyonda hangi malzeme, hangi yerde.
+[07:10] En sonuncuya bakmıyoruz, tek olması gereken yerde ya da bir tanesi yanlış olmuş.
+[07:14] Ooo çok önemli.
+[07:15] Mesela anladın mı?
+[07:16] Onlar kutlu olur.
+[07:17] Peki anlayalım.
+[07:19] Tabi.
+[07:24] Bu arada biz niye hoppize diyoruz?
+[07:26] Silahı en doğru ve düzgün şekilde takacağız ve en üst atıyoruz.
+[07:32] 3 gün uğraşıp yaparsan işimize yaramaz.
+[07:34] Batar şey.
+[07:39] Uğulama gidiyorum.
+[07:40] 3 günde çözerse problemi olmaz.
+[07:42] Hızlı olacak.
+[07:43] Zaten saniye ile içerisinde genet kanatla çıkmıştır.
+[07:46] Zaten hocam bozulan parçaya
+[07:48] kastgelep şeklinde çek.
+[07:49] Bunu genet kanatla sen söyleyelim zaten.
+[07:53] Ödebiliyorum.
+[07:55] İçin içteki de anlarsa oturayım.
+[07:59] Bununla ilgili yapılan YouTube'da videolar falan filan var.
+[08:01] Bunu direk sorabiliyoruz.
+[08:03] Başka problemi yok yaramışlar.
+[08:05] Oradaki videoları izleyin.
+[08:07] Genet kanatla unutmayla işte
+[08:09] YouTube'daki videoları izleyin.
+[08:11] Adam nasıl bir arazi değiştirmiş görürüz.
+[08:13] Bir şeyler bu işte Frank Taylor anlatıması ile ilgili var gözlüğü.
+[08:16] Veya şeyi de var, malzeme alıp, paranı giriyorsun, malzeme istedileri var, sana en uygun, şundan şundan alabilirsin bu para diye yok.
+[08:26] Öneremiyorum yani.
+[08:28] Öyle bir şey de var vatan için.
+[08:32] Senin gibi bu problem. Silahın, yeni, malzemenin.
+[08:35] En doğru bir şekilde.
+[08:37] Run etti, çalışıldıktan sonra silahın %90'ı hava vurdu, bir tanesi ters oldu olabilir yani.
+[08:46] Algoritman %100 çalışacak diye bir şey yok.
+[08:48] Bunları görmemiz, algoritman aslında doğru çalıştığını gösteriyor.
+[08:50] İterasyon sayısını mesela ben düşürdüm.
+[08:55] 100 yapınca tam yerleşiyor, 90 yapınca, 80 yapınca silahların bazı evlerinin gerçekten farklı yerlerde olması lazım.
+[09:02] En iyi interasyona gelmediği hali oluyor ya.
+[09:05] O zaman zaten algoritman çalışmış olmuş oluyor zaten, ondan korkma.
+[09:08] 5 itirasyon yaptın, 5 itirasyon da her yeri silahların dağınır.
+[09:12] Normal.
+[09:14] Onu sonraki itirasyon da ne yapacak o?
+[09:16] Genleri değişse, değişse, değişse, değişse en iyisini bulmaya çalışırsın.
+[09:19] Amacımız 5 itirasyon, 1 itirasyon, 5 itirasyon.
+[09:25] Çok güzel bir problem.
+[09:27] Bu mantığını anlarsanız, o vurgulamayın,
+[09:30] mantıklığınızın her şeyi bulursunuz.
+[09:33] Ve yaptığınız zaman da o CV'nize yazabilirsiniz.
+[09:38] Yani onayladıktan sonra.
+[09:44] Haftaya göster, değer miydiniz?
+[09:46] Ekstra süre verir misiniz?
+[09:47] Vallahi puan da hafta eriyor.
+[09:49] Ekstra sürede, aha ben kendi gelişime devam ettim.
+[09:52] Getir bakalım bir sonraki hafta.
+[09:54] Haftayı ilk gösteren, sorduktan mücadele,
+[09:57] istediğiniz işleri yapan arkadaşlar yeni puanı string sinyale artı puanla etmeli.
+[10:01] Önceleri kendisi istiyorsan.
+[10:13] Hocam nasıl olalım işte.
+[10:16] Biraz şöyle düşünün. İşin içine yiyelim de alıncaksın müyaket değil.
+[10:22] Evet o geldi haklı.
+[10:24] Hocam ben örneğim bunun çok benzeriyle.
+[10:27] Mesela şöyle, bizim fel sineması olmamız var.
+[10:30] tek bir tane salon var. 5 farklı film var.
+[10:33] 6 farklı film var. Önemli değil.
+[10:36] Ama günde bir film oynatma mesai var. 10 saat veya 12 saat.
+[10:39] Burada maksimum bir şekilde
+[10:42] kaç film oynatabiliriz ve bu filmlerin arasında o
+[10:45] filmleri çıkar olayı da olmuş olacaktır.
+[10:48] Ben bunu da istiyorum. Bir hafta en az 15 tane parça olsun.
+[10:54] Tamam mı? O 3 tane parçaya gelirse izleme bana.
+[10:57] Ortalama yoksa, yüksek parçalılar seçin.
+[11:03] Öyle karamalı maramalı büyük bir sınav var.
+[11:10] O bakar yapıdan alalım.
+[11:11] O bakar yapıysanız size gösterir.
+[11:13] Sence o refil adam çok güzel yapmış.
+[11:15] Çok teşekkür ederim.
+[11:17] Bir de bir ekeğe eylem.
+[11:19] Çok teşekkür ederim.
+[11:22] Birazdan şu an işi gösterebilirim.
+[11:25] Hayır.
+[11:44] Hayır.
+[11:45] Hayır.
+[11:46] Hayır.
+[11:46] Hayır.
+[11:48] Hayır.
+[11:48] Hayır.
+[11:49] Hadi kitap olsun.
+[11:49] Bizi sökünün ritapsın.
+[11:50] İlal.
+[11:51] Ekranda yansıtma gerekir.
+[11:53] Evet.
+[11:53] Altyazı M.K.
