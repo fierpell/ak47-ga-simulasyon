@@ -1,19 +1,18 @@
 import { useEffect, useRef } from 'react'
-import { PARCALAR } from '../data/parcalar.js'
 import { logCsv } from '../ga/log.js'
 import { sayiYaz, yerlesimMetni } from '../bicim.js'
 
-function indir(sonuc, problem) {
-  const blob = new Blob([logCsv(sonuc, problem)], { type: 'text/csv;charset=utf-8' })
+function indir(sonuc, problem, silah) {
+  const blob = new Blob([logCsv(sonuc, problem, silah.parcalar)], { type: 'text/csv;charset=utf-8' })
   const adres = URL.createObjectURL(blob)
   const baglanti = document.createElement('a')
   baglanti.href = adres
-  baglanti.download = `ak47-${problem.tip}-log.csv`
+  baglanti.download = `${silah.csvOnEk}-${problem.tip}-log.csv`
   baglanti.click()
   URL.revokeObjectURL(adres)
 }
 
-export default function LogTablosu({ sonuc, problem, secili, onSec }) {
+export default function LogTablosu({ silah, sonuc, problem, secili, onSec }) {
   const kap = useRef(null)
   const takma = problem?.tip === 'takma'
 
@@ -33,7 +32,7 @@ export default function LogTablosu({ sonuc, problem, secili, onSec }) {
     <div className="log">
       <div className="log-ust">
         <span>{sonuc.gecmis.length} kayıt</span>
-        <button type="button" className="ikincil-dugme" onClick={() => indir(sonuc, problem)}>
+        <button type="button" className="ikincil-dugme" onClick={() => indir(sonuc, problem, silah)}>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
             <path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -67,8 +66,8 @@ export default function LogTablosu({ sonuc, problem, secili, onSec }) {
                 <td>{k.dogruParca}</td>
                 <td>{k.ihlal}</td>
                 {takma && (
-                  <td title={yerlesimMetni(k.enIyiBirey, PARCALAR, Infinity)}>
-                    {yerlesimMetni(k.enIyiBirey, PARCALAR, 6)}
+                  <td title={yerlesimMetni(k.enIyiBirey, silah.parcalar, Infinity)}>
+                    {yerlesimMetni(k.enIyiBirey, silah.parcalar, 6)}
                   </td>
                 )}
               </tr>

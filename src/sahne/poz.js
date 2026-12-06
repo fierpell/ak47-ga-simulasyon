@@ -11,26 +11,29 @@ const topla = (a, b, k) => a.map((v, i) => v + b[i] * k)
 
 export const PATLATMA_OFSET = {
   receiver: [0, 0, 0],
-  barrel: [0.13, 0, 0],
-  rear_sight_block: [0.06, 0.11, 0],
-  rear_sight_leaf: [0.06, 0.21, 0],
-  gas_block: [0.19, 0.1, 0],
-  front_sight: [0.25, 0.1, 0],
-  muzzle_brake: [0.33, 0, 0],
-  trigger: [-0.02, -0.07, 0.1],
-  safety: [-0.03, 0.03, 0.14],
-  trigger_guard: [-0.01, -0.14, 0],
-  mag_catch: [0.03, -0.18, 0.04],
-  pistol_grip: [-0.08, -0.19, 0],
-  stock: [-0.21, -0.02, 0],
-  lower_handguard: [0.11, -0.12, 0],
-  cleaning_rod: [0.2, -0.19, 0],
-  gas_tube: [0.13, 0.14, 0],
-  upper_handguard: [0.13, 0.24, 0],
-  handguard_latch: [0.08, 0.08, 0.13],
-  bolt: [0.02, 0.12, 0.08],
-  dust_cover: [-0.02, 0.22, 0],
-  magazine: [0.04, -0.24, 0],
+  stock_tube: [-0.1, 0.04, 0],
+  recoil_spring: [-0.12, -0.06, 0.06],
+  stock_frame: [-0.22, -0.01, 0],
+  buttpad: [-0.31, 0, 0],
+  barrel: [0.14, 0.02, 0],
+  gas_regulator: [0.17, -0.07, 0],
+  gas_block: [0.24, 0.02, 0],
+  front_sight: [0.24, 0.16, 0],
+  suppressor: [0.34, 0.02, 0],
+  heat_shield: [0.1, 0.17, 0],
+  bottom_rail: [0.05, -0.1, 0],
+  left_rail: [0.05, -0.03, -0.14],
+  right_rail: [0.05, -0.03, 0.14],
+  foregrip: [0.06, -0.22, 0],
+  bipod_mount: [0.15, -0.14, 0],
+  bipod_left: [0.16, -0.22, -0.15],
+  bipod_right: [0.16, -0.22, 0.15],
+  feed_tray: [-0.02, 0.05, 0.15],
+  feed_cover: [-0.04, 0.13, 0],
+  carry_handle: [0.04, 0.21, 0.14],
+  holo_sight: [-0.01, 0.26, 0],
+  magnifier: [-0.12, 0.25, 0],
+  ammo_box: [-0.04, -0.22, 0.04],
 }
 
 export const easeInOutCubic = (t) => {
@@ -52,10 +55,10 @@ export function acilisPozu(dinlenme, masa, t, sira, adet) {
   return karisim(dinlenme, masa, yerel)
 }
 
-export function patlatmaPozu(dinlenme, id, boy, oran) {
+export function patlatmaPozu(dinlenme, id, boy, oran, ofsetler = PATLATMA_OFSET) {
   const k = easeInOutCubic(sinirla(oran, 0, 1))
   if (k <= 0) return [dinlenme[0], dinlenme[1], dinlenme[2]]
-  const v = PATLATMA_OFSET[id] ?? [0, 0, 0]
+  const v = ofsetler?.[id] ?? PATLATMA_OFSET[id] ?? [0, 0, 0]
   return [dinlenme[0] + v[0] * boy * k, dinlenme[1] + v[1] * boy * k, dinlenme[2] + v[2] * boy * k]
 }
 

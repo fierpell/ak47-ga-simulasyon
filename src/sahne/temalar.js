@@ -93,52 +93,67 @@ export const TEMA_LISTESI = Object.values(TEMALAR)
 export const KAPLAMALAR = {
   orijinal: {
     id: 'orijinal',
-    ad: 'Klasik AK-47',
-    altAd: 'Orijinal ahşap ve çelik',
+    ad: 'Klasik M249',
+    altAd: '4K parkerize çelik ve polimer',
     renk: '#ffffff',
-    puruzCarpan: 0.88,
+    puruzCarpan: 0.94,
     metalTaban: 0,
-    env: 1.65,
+    env: 1.85,
     temelEmis: '#000000',
     temelEmisYog: 0,
-    swatches: ['#8c4f2b', '#2f343a', '#c9a36a'],
+    swatches: ['#2b3036', '#56606b', '#d1a84b'],
   },
   reaver: {
     id: 'reaver',
     ad: 'Reaver Gece',
     altAd: 'Obsidyen mor ve gümüş',
-    renk: '#b399e6',
-    puruzCarpan: 0.68,
+    renk: '#c8b2fc',
+    puruzCarpan: 0.78,
     metalTaban: 0.25,
     env: 2.15,
-    temelEmis: '#241442',
-    temelEmisYog: 0.16,
-    swatches: ['#5b3b96', '#211d30', '#e3d8f7'],
+    temelEmis: '#2e1957',
+    temelEmisYog: 0.2,
+    swatches: ['#6b46b5', '#211d30', '#e3d8f7'],
   },
   karbon: {
     id: 'karbon',
-    ad: 'Taktik Mat',
-    altAd: 'Koyu gunmetal titanyum',
-    renk: '#93a2b3',
-    puruzCarpan: 0.74,
-    metalTaban: 0.18,
-    env: 1.95,
-    temelEmis: '#0c1520',
-    temelEmisYog: 0.08,
-    swatches: ['#424f5e', '#1a2029', '#b0bcc9'],
+    ad: 'Kutup Titanyum',
+    altAd: 'Fırçalanmış buzul çelik',
+    renk: '#cce0f2',
+    puruzCarpan: 0.8,
+    metalTaban: 0.24,
+    env: 2.05,
+    temelEmis: '#142433',
+    temelEmisYog: 0.14,
+    swatches: ['#9cb6cf', '#394b5e', '#ebf4fc'],
   },
   altin: {
     id: 'altin',
     ad: 'Kraliyet Pirinç',
     altAd: 'Şampanya altın kaplama',
-    renk: '#f7d37c',
-    puruzCarpan: 0.56,
+    renk: '#fad985',
+    puruzCarpan: 0.7,
     metalTaban: 0.35,
-    env: 2.35,
-    temelEmis: '#261905',
-    temelEmisYog: 0.12,
-    swatches: ['#d6a43a', '#594012', '#fce9a8'],
+    env: 2.25,
+    temelEmis: '#362306',
+    temelEmisYog: 0.18,
+    swatches: ['#e0ad3e', '#594012', '#fff0b8'],
   },
 }
 
 export const KAPLAMA_LISTESI = Object.values(KAPLAMALAR)
+
+export function kaplamaBul(id, silah) {
+  const temel = KAPLAMALAR[id] ?? KAPLAMALAR.orijinal
+  if (temel.id !== 'orijinal' || !silah) return temel
+  return {
+    ...temel,
+    ad: silah.klasikAd,
+    altAd: silah.klasikAlt,
+    swatches: silah.klasikSwatches,
+  }
+}
+
+export function kaplamaSecenekleri(silah) {
+  return KAPLAMA_LISTESI.map((k) => kaplamaBul(k.id, silah))
+}

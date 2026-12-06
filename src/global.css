@@ -514,18 +514,91 @@ a:hover {
 }
 
 .marka {
-  width: 30px;
+  width: 36px;
   height: 30px;
   display: grid;
   place-items: center;
   font-family: var(--baslik);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--vurgu);
   border: 1px solid var(--cizgi-acik);
   background: rgba(255, 255, 255, 0.04);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.silah-secici {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(8, 11, 20, 0.62);
+  border: 1px solid var(--cizgi);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.silah-dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--yazi-2);
+  font-family: var(--baslik);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.silah-dugme:hover {
+  color: var(--yazi-1);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.silah-dugme.aktif {
+  color: var(--vurgu-yazi);
+  background: var(--vurgu);
+  border-color: var(--vurgu);
+}
+
+.silah-adet {
+  font-family: var(--metin);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: 0 4px;
+  height: 15px;
+  line-height: 15px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--yazi-2);
+}
+
+.silah-dugme.aktif .silah-adet {
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--vurgu-yazi);
+}
+
+@media (max-width: 1180px) {
+  .ust-baslik {
+    display: none;
+  }
+  .ust-sol {
+    gap: 8px;
+  }
 }
 
 .ust-baslik h1 {
@@ -1179,7 +1252,7 @@ a:hover {
 .slot-izgara,
 .bos-izgara {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   gap: 4px;
 }
 

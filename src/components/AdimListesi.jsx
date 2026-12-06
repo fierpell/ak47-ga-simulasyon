@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ASAMALAR, PARCALAR, SABITLER } from '../data/parcalar.js'
+import { SABITLER } from '../data/silahlar.js'
 import { ASAMA_RENK, azHareket, kucukHarf, sayiYaz, yuvaAdi } from '../bicim.js'
 
-function adimMetni(tip, adim) {
+function adimMetni(tip, adim, parcalar) {
   if (tip === 'takma') {
-    return `${PARCALAR[adim.parca].ad} → ${kucukHarf(yuvaAdi(PARCALAR[adim.yuva].ad))}`
+    return `${parcalar[adim.parca].ad} → ${kucukHarf(yuvaAdi(parcalar[adim.yuva].ad))}`
   }
-  return `${PARCALAR[adim.yuva].ad} söküldü`
+  return `${parcalar[adim.yuva].ad} söküldü`
 }
 
 function Ikon({ tur }) {
@@ -34,8 +34,10 @@ function Ikon({ tur }) {
   )
 }
 
-export default function AdimListesi({ tip, adimlar, aktif, onGit, onSecili }) {
+export default function AdimListesi({ silah, tip, adimlar, aktif, onGit, onSecili }) {
   const liste = useRef(null)
+  const parcalar = silah.parcalar
+  const asamalar = silah.asamalar
 
   useEffect(() => {
     const kutu = liste.current
@@ -55,7 +57,7 @@ export default function AdimListesi({ tip, adimlar, aktif, onGit, onSecili }) {
           const oynandi = i <= aktif
           const durum = adim.yanlis ? 'yanlis' : adim.ihlal ? 'ihlal' : 'dogru'
           const sinif = ['adim', aktifMi ? 'aktif' : '', oynandi ? 'oynandi' : 'bekliyor', durum].join(' ')
-          const asama = PARCALAR[adim.yuva].asama
+          const asama = parcalar[adim.yuva].asama
           return (
             <li key={adim.adim} className={sinif}>
               <button
@@ -70,8 +72,8 @@ export default function AdimListesi({ tip, adimlar, aktif, onGit, onSecili }) {
                 <span className="adim-no">{adim.adim}</span>
                 <span className="adim-icerik">
                   <span className="adim-satir">
-                    <span className="asama-nokta" style={{ background: ASAMA_RENK[asama] }} title={ASAMALAR[asama]} />
-                    <span className="adim-metin">{adimMetni(tip, adim)}</span>
+                    <span className="asama-nokta" style={{ background: ASAMA_RENK[asama] }} title={asamalar[asama]} />
+                    <span className="adim-metin">{adimMetni(tip, adim, parcalar)}</span>
                     {oynandi && <Ikon tur={durum} />}
                   </span>
                   {(adim.ceza > 0 || adim.aletDegisti || adim.yonDegisti || adim.ihlal) && (
@@ -93,7 +95,7 @@ export default function AdimListesi({ tip, adimlar, aktif, onGit, onSecili }) {
                       >
                         <span className="detay-ic">
                           <span>
-                            {ASAMALAR[asama]}, {PARCALAR[adim.yuva].alet}, {PARCALAR[adim.yuva].yon}
+                            {asamalar[asama]}, {parcalar[adim.yuva].alet}, {parcalar[adim.yuva].yon}
                           </span>
                           <span>
                             Başlangıç {sayiYaz(adim.baslangic)} sn, süre {sayiYaz(adim.sure)} sn

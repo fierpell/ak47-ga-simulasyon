@@ -4,7 +4,7 @@ const SECIM = { turnuva: 'Turnuva', rulet: 'Rulet' }
 const CAPRAZLAMA = { pmx: 'PMX', ox: 'OX' }
 const MUTASYON = { takas: 'Takas', ters: 'Ters çevirme', ekleme: 'Araya ekleme' }
 
-export default function KiyasTablosu({ satirlar, tip, onTemizle }) {
+export default function KiyasTablosu({ silah, satirlar, tip, onTemizle }) {
   if (satirlar.length === 0) {
     return <div className="alt-bos">Her çalıştırma buraya eklenir; farklı ayarların sürelerini yan yana kıyaslayabilirsin.</div>
   }
@@ -74,7 +74,7 @@ export default function KiyasTablosu({ satirlar, tip, onTemizle }) {
                     <span className="sure-cubuk" style={{ width: `${(s.sure / enUzun) * 100}%` }} />
                     <span className="sure-deger">{sayiYaz(s.sure)}</span>
                   </td>
-                  {tip === 'takma' && <td>{s.dogruParca}/21</td>}
+                  {tip === 'takma' && <td>{s.dogruParca}/{silah.parcalar.length}</td>}
                   <td>{s.ihlal}</td>
                   <td>{s.enIyiyeUlasilan}</td>
                   <td>{sayiYaz(s.ms, 0)}</td>

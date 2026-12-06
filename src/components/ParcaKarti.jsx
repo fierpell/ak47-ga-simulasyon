@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ASAMALAR, PARCALAR, SABITLER } from '../data/parcalar.js'
+import { SABITLER } from '../data/silahlar.js'
 import { ASAMA_RENK, kucukHarf, sayiYaz, yuvaAdi } from '../bicim.js'
 
 const YON_ACIKLAMA = {
@@ -15,9 +15,11 @@ const ALET_ADI = {
   pres: 'Pres',
   zımba: 'Zımba',
   tornavida: 'Tornavida',
+  anahtar: 'Anahtar',
 }
 
 export default function ParcaKarti({
+  silah,
   parcaIndeks,
   tip,
   adimlar,
@@ -26,13 +28,15 @@ export default function ParcaKarti({
   onAdimaGit,
   sagPay,
 }) {
-  const parca = parcaIndeks !== null && parcaIndeks !== undefined ? PARCALAR[parcaIndeks] : null
+  const parcalar = silah.parcalar
+  const asamalar = silah.asamalar
+  const parca = parcaIndeks !== null && parcaIndeks !== undefined ? parcalar[parcaIndeks] : null
 
   const onKosullar = parca
-    ? parca.onKosul.map((id) => PARCALAR.find((p) => p.id === id)?.ad).filter(Boolean)
+    ? parca.onKosul.map((id) => parcalar.find((p) => p.id === id)?.ad).filter(Boolean)
     : []
   const bagimlilar = parca
-    ? PARCALAR.filter((p) => p.onKosul.includes(parca.id)).map((p) => p.ad)
+    ? parcalar.filter((p) => p.onKosul.includes(parca.id)).map((p) => p.ad)
     : []
 
   const adimIndeks = parca && adimlar ? adimlar.findIndex((a) => a.parca === parcaIndeks) : -1
@@ -58,7 +62,7 @@ export default function ParcaKarti({
                 <h3>{parca.ad}</h3>
                 <p className="pk-asama">
                   <span className="asama-nokta" style={{ background: ASAMA_RENK[parca.asama] }} />
-                  Aşama {parca.asama} · {ASAMALAR[parca.asama]}
+                  Aşama {parca.asama} · {asamalar[parca.asama]}
                 </p>
               </div>
             </div>
@@ -113,7 +117,7 @@ export default function ParcaKarti({
               </div>
               <p>
                 {tip === 'takma'
-                  ? `Atanan: ${kucukHarf(yuvaAdi(PARCALAR[adim.yuva].ad))}`
+                  ? `Atanan: ${kucukHarf(yuvaAdi(parcalar[adim.yuva].ad))}`
                   : `Söküm başlangıcı: ${sayiYaz(adim.baslangic)} sn`}
               </p>
             </div>

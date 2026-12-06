@@ -1,6 +1,6 @@
 export const VARSAYILAN = {
-  populasyon: 60,
-  iterasyon: 100,
+  populasyon: 70,
+  iterasyon: 120,
   caprazlamaOrani: 0.9,
   mutasyonOrani: 0.4,
   elitSayisi: 1,
@@ -13,8 +13,8 @@ export const VARSAYILAN = {
 
 export const IYI_AYAR = {
   ...VARSAYILAN,
-  populasyon: 80,
-  iterasyon: 150,
+  populasyon: 100,
+  iterasyon: 180,
   caprazlamaOrani: 0.9,
   mutasyonOrani: 0.4,
   elitSayisi: 1,

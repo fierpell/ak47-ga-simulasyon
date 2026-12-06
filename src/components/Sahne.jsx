@@ -19,6 +19,7 @@ function useAzHareket() {
 }
 
 export default function Sahne({
+  silah,
   tip,
   adimlar,
   ilerleme,
@@ -51,6 +52,8 @@ export default function Sahne({
         <Arkaplan tema={tema} />
         <Suspense fallback={null}>
           <TufekModeli
+            key={silah.id}
+            silah={silah}
             tip={tip}
             adimlar={adimlar}
             ilerleme={ilerleme}

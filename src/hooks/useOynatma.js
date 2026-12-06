@@ -11,8 +11,9 @@ export function useOynatma(n, onBitti) {
   const [adim, setAdim] = useState(0)
 
   const git = useCallback(
-    (deger) => {
-      ilerleme.current = Math.min(n, Math.max(0, deger))
+    (deger, ustSinir) => {
+      const sinir = ustSinir ?? n
+      ilerleme.current = Math.min(sinir, Math.max(0, deger))
       setAdim(Math.ceil(ilerleme.current))
     },
     [n],

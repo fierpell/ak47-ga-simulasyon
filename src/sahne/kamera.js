@@ -1,7 +1,7 @@
 import { Box3, Vector3 } from 'three'
 
-export const KAMERA_YATAY = 0.14
-export const KAMERA_DIKEY = 0.06
+export const KAMERA_YATAY = 0.22
+export const KAMERA_DIKEY = 0.08
 
 export const KAMERA_ACILARI = [
   { id: 'oto', etiket: 'Oto' },
@@ -13,11 +13,11 @@ export const KAMERA_ACILARI = [
 ]
 
 export const ACI_AYARLARI = {
-  vitrin: { yatay: 0.14, dikey: 0.06, dolgu: 1.08 },
-  tezgah: { yatay: 0.2, dikey: 0.17, dolgu: 1.07 },
-  mekanizma: { yatay: 0.34, dikey: 0.13, dolgu: 1.2 },
-  namlu: { yatay: -0.26, dikey: 0.11, dolgu: 1.15 },
-  ust: { yatay: 0.02, dikey: 1.18, dolgu: 1.12 },
+  vitrin: { yatay: 0.22, dikey: 0.08, dolgu: 1.07 },
+  tezgah: { yatay: 0.22, dikey: 0.18, dolgu: 1.07 },
+  mekanizma: { yatay: 0.38, dikey: 0.16, dolgu: 1.18 },
+  namlu: { yatay: -0.28, dikey: 0.12, dolgu: 1.14 },
+  ust: { yatay: 0.04, dikey: 1.18, dolgu: 1.12 },
 }
 
 export function kameraYerlesimi(sinir, fov, enBoy, secenekler = {}) {
@@ -77,7 +77,7 @@ export function kameraYerlesimi(sinir, fov, enBoy, secenekler = {}) {
   }
 }
 
-export function aciKutusu(model, aci, patlatma = 0) {
+export function aciKutusu(model, aci, patlatma = 0, patlatmaPay = null) {
   if (aci === 'tezgah') return model.sinir
   if (aci === 'mekanizma') {
     const k = model.tufekKutu
@@ -98,9 +98,10 @@ export function aciKutusu(model, aci, patlatma = 0) {
   if (patlatma > 0.02) {
     const k = model.tufekKutu
     const b = model.boy * patlatma
+    const p = patlatmaPay ?? { minX: 0.35, maxX: 0.38, minY: 0.26, maxY: 0.3, minZ: 0.18, maxZ: 0.19 }
     return new Box3(
-      new Vector3(k.min.x - b * 0.25, k.min.y - b * 0.29, k.min.z - b * 0.06),
-      new Vector3(k.max.x + b * 0.38, k.max.y + b * 0.29, k.max.z + b * 0.16),
+      new Vector3(k.min.x - b * p.minX, k.min.y - b * p.minY, k.min.z - b * p.minZ),
+      new Vector3(k.max.x + b * p.maxX, k.max.y + b * p.maxY, k.max.z + b * p.maxZ),
     )
   }
   return model.tufekKutu

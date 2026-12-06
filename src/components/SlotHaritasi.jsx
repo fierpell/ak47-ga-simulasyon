@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { PARCALAR } from '../data/parcalar.js'
 import { adimDurumu } from '../bicim.js'
 
 const DURUM_METNI = {
@@ -8,11 +7,12 @@ const DURUM_METNI = {
   ihlal: 'sıra ihlali',
 }
 
-export default function SlotHaritasi({ tip, adimlar, oynanan, aktif, onGit, onSecili }) {
+export default function SlotHaritasi({ silah, tip, adimlar, oynanan, aktif, onGit, onSecili }) {
   const kap = useRef(null)
   const [ipucu, setIpucu] = useState(null)
+  const parcalar = silah.parcalar
 
-  const yuvaAdim = new Array(PARCALAR.length).fill(null)
+  const yuvaAdim = new Array(parcalar.length).fill(null)
   if (adimlar) adimlar.forEach((a, i) => (yuvaAdim[a.yuva] = { adim: a, sira: i }))
 
   const goster = (olay, yuva) => {
@@ -30,20 +30,25 @@ export default function SlotHaritasi({ tip, adimlar, oynanan, aktif, onGit, onSe
 
   const ipucuMetni = (yuva) => {
     const kayit = yuvaAdim[yuva]
-    const ad = PARCALAR[yuva].ad
+    const ad = parcalar[yuva].ad
     if (!kayit) return { ad, durum: 'sonuç yok' }
     const oynandi = kayit.sira < oynanan
     if (tip === 'sokme') return { ad, durum: `söküm sırası ${kayit.adim.adim}${oynandi && kayit.adim.ihlal ? ', sıra ihlali' : ''}` }
     if (!oynandi) return { ad, durum: 'henüz oynatılmadı' }
     const durum = adimDurumu(kayit.adim)
-    if (durum === 'yanlis') return { ad, durum: `yanlış parça: ${PARCALAR[kayit.adim.parca].ad}` }
+    if (durum === 'yanlis') return { ad, durum: `yanlış parça: ${parcalar[kayit.adim.parca].ad}` }
     return { ad, durum: DURUM_METNI[durum] }
   }
 
   return (
     <div className="slot-harita" ref={kap}>
-      <div className="slot-izgara" role="list" aria-label="Yuva haritası">
-        {PARCALAR.map((p, yuva) => {
+      <div
+        className="slot-izgara"
+        style={{ gridTemplateColumns: `repeat(${silah.slotSutun}, 1fr)` }}
+        role="list"
+        aria-label="Yuva haritası"
+      >
+        {parcalar.map((p, yuva) => {
           const kayit = yuvaAdim[yuva]
           const oynandi = kayit && kayit.sira < oynanan
           const durum = oynandi ? adimDurumu(kayit.adim) : 'bos'

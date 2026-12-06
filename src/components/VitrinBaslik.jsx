@@ -1,8 +1,8 @@
-import { PARCALAR } from '../data/parcalar.js'
-import { KAPLAMALAR } from '../sahne/temalar.js'
+import { kaplamaBul } from '../sahne/temalar.js'
 import { sayiYaz } from '../bicim.js'
 
 export default function VitrinBaslik({
+  silah,
   tip,
   kaplama,
   degerlendirme,
@@ -12,8 +12,8 @@ export default function VitrinBaslik({
   soluk,
   patlatma,
 }) {
-  const k = KAPLAMALAR[kaplama] ?? KAPLAMALAR.orijinal
-  const n = PARCALAR.length
+  const k = kaplamaBul(kaplama, silah)
+  const n = silah.parcalar.length
   const yanlis = degerlendirme && tip === 'takma' ? n - degerlendirme.dogruParca : 0
   const durumSinif = !degerlendirme
     ? ''
@@ -39,11 +39,11 @@ export default function VitrinBaslik({
           </svg>
           <span className="nisan-hat" />
         </div>
-        <h2 className="vitrin-ad">AK-47</h2>
+        <h2 className="vitrin-ad">{silah.ad}</h2>
         <div className="vitrin-meta">
           <span className="vitrin-etiket aktif">{tip === 'takma' ? 'TAKMA MODU' : 'SÖKME MODU'}</span>
           <span className="vitrin-ayrac" />
-          <span className="vitrin-etiket">{patlatma > 0.04 ? `PATLATILMIŞ %${Math.round(patlatma * 100)}` : '21 PARÇA · 4 AŞAMA'}</span>
+          <span className="vitrin-etiket">{patlatma > 0.04 ? `PATLATILMIŞ %${Math.round(patlatma * 100)}` : `${n} PARÇA · 4 AŞAMA`}</span>
           {degerlendirme && (
             <>
               <span className="vitrin-ayrac" />
@@ -66,7 +66,7 @@ export default function VitrinBaslik({
         <div className="vitrin-ipucu">
           {degerlendirme
             ? '360° döndürmek için sürükle · Parça detayı için tıkla'
-            : 'Kalashnikov 7,62×39mm · İncelemek için sürükle veya algoritmayı çalıştır'}
+            : `${silah.altBilgi} · İncelemek için sürükle veya algoritmayı çalıştır`}
         </div>
       </div>
     </div>

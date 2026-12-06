@@ -1,5 +1,5 @@
 import { KAMERA_ACILARI } from '../sahne/kamera.js'
-import { KAPLAMA_LISTESI, TEMA_LISTESI } from '../sahne/temalar.js'
+import { kaplamaSecenekleri, TEMA_LISTESI } from '../sahne/temalar.js'
 
 const ETIKET_MODLARI = [
   { id: 'akilli', etiket: 'Akıllı' },
@@ -9,6 +9,7 @@ const ETIKET_MODLARI = [
 ]
 
 export default function VitrinCubugu({
+  silah,
   kameraAci,
   onKameraAci,
   onKameraSifirla,
@@ -32,7 +33,7 @@ export default function VitrinCubugu({
       style={{ left: `${solPay}px`, right: `${sagPay}px` }}
     >
       <div className="kaplama-seridi" role="radiogroup" aria-label="Silah kaplaması">
-        {KAPLAMA_LISTESI.map((k) => {
+        {kaplamaSecenekleri(silah).map((k) => {
           const aktif = kaplama === k.id
           return (
             <button

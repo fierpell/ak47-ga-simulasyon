@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "model": "node scripts/ak47-bol.mjs",
+    "model": "node scripts/m249-bol.mjs",
+    "model:ak47": "node scripts/ak47-bol.mjs",
+    "model:estoc": "node scripts/estoc-bol.mjs",
     "yakinsama": "node scripts/yakinsama.mjs"
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MotionConfig } from 'motion/react'
-import { PARCALAR } from './data/parcalar.js'
+import { SABITLER, SILAHLAR, SILAH_LISTESI, VARSAYILAN_SILAH_ID } from './data/silahlar.js'
 import { calistir as gaCalistir } from './ga/motor.js'
 import { sokmeProblemi, takmaProblemi } from './ga/problem.js'
 import { IYI_AYAR, KOTU_AYAR, VARSAYILAN } from './ga/varsayilanlar.js'
@@ -21,12 +21,11 @@ import Bildirim from './components/Bildirim.jsx'
 import NesilGostergesi from './components/NesilGostergesi.jsx'
 import YuklemeHalkasi from './components/YuklemeHalkasi.jsx'
 
-const N = PARCALAR.length
 const ONIZLEME_SURESI = 2200
 const EN_AZ_CALISMA_SURESI = 360
 
-const yeniSekme = () => ({
-  form: { ...VARSAYILAN },
+const yeniSekme = (silah) => ({
+  form: { ...VARSAYILAN, ...silah.varsayilan },
   kayit: null,
   iterasyon: 0,
   kiyas: [],
@@ -34,7 +33,12 @@ const yeniSekme = () => ({
   calismaNo: 0,
 })
 
-function bildirimUret(tip, d) {
+const baslangicDurumlari = () =>
+  Object.fromEntries(
+    SILAH_LISTESI.map((s) => [s.id, { takma: yeniSekme(s), sokme: yeniSekme(s) }]),
+  )
+
+function bildirimUret(tip, d, n) {
   const ihlalMetni = d.ihlal > 0 ? `${d.ihlal} sıra ihlali` : 'sıra ihlali yok'
   if (tip === 'sokme') {
     return {
@@ -42,17 +46,17 @@ function bildirimUret(tip, d) {
       metin: `Söküm tamamlandı: ${sayiYaz(d.fitness)} sn, ${ihlalMetni}`,
     }
   }
-  const yanlis = N - d.dogruParca
+  const yanlis = n - d.dogruParca
   if (yanlis > 0) {
     return { tur: 'kotu', metin: `Montaj hatalı: ${yanlis} parça yanlış yuvada, ${ihlalMetni}` }
   }
   if (d.ihlal > 0) {
     return {
       tur: 'ihlal',
-      metin: `Montaj tamamlandı: ${N} parça doğru yerde, ${ihlalMetni}, ${sayiYaz(d.fitness)} sn`,
+      metin: `Montaj tamamlandı: ${n} parça doğru yerde, ${ihlalMetni}, ${sayiYaz(d.fitness)} sn`,
     }
   }
-  return { tur: 'iyi', metin: `Montaj tamamlandı: ${N} parça doğru yerde, ${sayiYaz(d.fitness)} sn` }
+  return { tur: 'iyi', metin: `Montaj tamamlandı: ${n} parça doğru yerde, ${sayiYaz(d.fitness)} sn` }
 }
 
 function usePencereEn() {
@@ -66,8 +70,9 @@ function usePencereEn() {
 }
 
 export default function App() {
+  const [silahId, setSilahId] = useState(VARSAYILAN_SILAH_ID)
   const [sekme, setSekme] = useState('takma')
-  const [sekmeler, setSekmeler] = useState({ takma: yeniSekme(), sokme: yeniSekme() })
+  const [durumlar, setDurumlar] = useState(baslangicDurumlari)
   const [seciliParca, setSeciliParca] = useState(null)
   const [odakParca, setOdakParca] = useState(null)
   const [parcaOdakTetik, setParcaOdakTetik] = useState(0)
@@ -87,19 +92,33 @@ export default function App() {
   const [altSekme, setAltSekme] = useState('grafik')
   const [bildirim, setBildirim] = useState(null)
 
+  const silah = SILAHLAR[silahId] ?? SILAHLAR[VARSAYILAN_SILAH_ID]
+  const n = silah.parcalar.length
+  const sekmeler = durumlar[silah.id]
+
   const pencereEn = usePencereEn()
-  const sekmeRef = useRef(sekme)
-  sekmeRef.current = sekme
+  const aktifRef = useRef({ silahId: silah.id, sekme })
+  aktifRef.current = { silahId: silah.id, sekme }
   const bittiRef = useRef(null)
-  const oynatma = useOynatma(N, () => bittiRef.current?.())
+  const oynatma = useOynatma(n, () => bittiRef.current?.())
   const { onizleme, baslat: onizlemeBaslat, durdur: onizlemeDurdur } = useOnizleme()
 
   const s = sekmeler[sekme]
-  const guncelle = (tip, yama) =>
-    setSekmeler((onceki) => ({
+  const guncelle = (hedefSilah, tip, yama) =>
+    setDurumlar((onceki) => ({
       ...onceki,
-      [tip]: { ...onceki[tip], ...(typeof yama === 'function' ? yama(onceki[tip]) : yama) },
+      [hedefSilah]: {
+        ...onceki[hedefSilah],
+        [tip]: {
+          ...onceki[hedefSilah][tip],
+          ...(typeof yama === 'function' ? yama(onceki[hedefSilah][tip]) : yama),
+        },
+      },
     }))
+
+  useEffect(() => {
+    document.title = `${silah.ad} Takma / Sökme — Genetik Algoritma`
+  }, [silah.ad])
 
   const degerlendirme = useMemo(() => {
     if (!s.kayit) return null
@@ -107,9 +126,17 @@ export default function App() {
     return s.kayit.problem.degerlendir(birey)
   }, [s.kayit, s.iterasyon])
 
+  const hazirAyarlar = useMemo(
+    () => ({
+      iyi: { ...IYI_AYAR, ...silah.iyiAyar },
+      kotu: KOTU_AYAR,
+    }),
+    [silah.iyiAyar],
+  )
+
   bittiRef.current = () => {
     if (!degerlendirme) return
-    setBildirim({ id: Date.now(), ...bildirimUret(sekme, degerlendirme) })
+    setBildirim({ id: Date.now(), ...bildirimUret(sekme, degerlendirme, n) })
   }
 
   useEffect(() => {
@@ -120,13 +147,31 @@ export default function App() {
 
   const kameraSec = (aci) => {
     setKameraAci(aci)
-    setKameraTetik((n) => n + 1)
+    setKameraTetik((k) => k + 1)
   }
 
   const kameraSifirla = () => {
     setOdakParca(null)
     setKameraAci('oto')
-    setKameraTetik((n) => n + 1)
+    setKameraTetik((k) => k + 1)
+  }
+
+  const silahDegistir = (yeniId) => {
+    if (yeniId === silah.id || !SILAHLAR[yeniId]) return
+    const hedef = SILAHLAR[yeniId]
+    const hedefN = hedef.parcalar.length
+    const hedefSekme = durumlar[yeniId][sekme]
+    onizlemeDurdur()
+    oynatma.duraklat()
+    setSilahId(yeniId)
+    setSeciliParca(null)
+    setOdakParca(null)
+    setPatlatma(0)
+    setKameraAci('oto')
+    setKameraTetik((k) => k + 1)
+    setBildirim(null)
+    oynatma.git(hedefSekme.kayit ? hedefN : 0, hedefN)
+    setSonucAcik(!!hedefSekme.kayit)
   }
 
   useEffect(() => {
@@ -171,15 +216,15 @@ export default function App() {
     setOdakParca(null)
     oynatma.duraklat()
     const varMi = !!sekmeler[tip].kayit
-    oynatma.git(varMi ? N : 0)
+    oynatma.git(varMi ? n : 0)
     if (varMi) setSonucAcik(true)
   }
 
   const iterasyonSec = (deger) => {
     onizlemeDurdur()
-    guncelle(sekme, { iterasyon: deger })
+    guncelle(silah.id, sekme, { iterasyon: deger })
     oynatma.duraklat()
-    oynatma.git(N)
+    oynatma.git(n)
   }
 
   const adimaGit = (indeks) => {
@@ -195,7 +240,9 @@ export default function App() {
   }
 
   const calistir = () => {
+    const aktifSilah = silah
     const tip = sekme
+    const hedefN = aktifSilah.parcalar.length
     const form = formuTemizle(s.form)
     onizlemeDurdur()
     oynatma.duraklat()
@@ -204,17 +251,20 @@ export default function App() {
     setPatlatma(0)
     setInceleme(false)
     setKameraAci('oto')
-    guncelle(tip, { form, calisiyor: true })
+    guncelle(aktifSilah.id, tip, { form, calisiyor: true })
     const baslangic = performance.now()
     requestAnimationFrame(() =>
       setTimeout(() => {
-        const problem = tip === 'takma' ? takmaProblemi() : sokmeProblemi()
+        const problem =
+          tip === 'takma'
+            ? takmaProblemi(aktifSilah.parcalar, SABITLER)
+            : sokmeProblemi(aktifSilah.parcalar, SABITLER)
         const sonuc = gaCalistir(problem, form)
         const en = sonuc.enIyi.sonuc
         const son = sonuc.gecmis.length - 1
         const onizleyecek = tip === 'takma' && !azHareket()
         const bitir = () => {
-          guncelle(tip, (o) => ({
+          guncelle(aktifSilah.id, tip, (o) => ({
             calisiyor: false,
             kayit: { sonuc, problem },
             iterasyon: onizleyecek ? 0 : son,
@@ -232,16 +282,17 @@ export default function App() {
               },
             ],
           }))
+          if (aktifRef.current.silahId !== aktifSilah.id) return
           setSonucAcik(true)
-          if (sekmeRef.current !== tip) return
+          if (aktifRef.current.sekme !== tip) return
           if (onizleyecek) {
-            oynatma.git(N)
+            oynatma.git(hedefN)
             onizlemeBaslat({
               son,
               sure: ONIZLEME_SURESI,
-              onAdim: (n) => guncelle(tip, { iterasyon: n }),
+              onAdim: (k) => guncelle(aktifSilah.id, tip, { iterasyon: k }),
               onBitti: () => {
-                guncelle(tip, { iterasyon: son })
+                guncelle(aktifSilah.id, tip, { iterasyon: son })
                 oynatma.basa()
                 oynatma.oynat()
               },
@@ -275,7 +326,7 @@ export default function App() {
     [solPay, sagPay, inceleme, s.kayit],
   )
 
-  const oynatmaAktif = !!s.kayit && ((sekme === 'takma' && oynatma.adim < N) || (sekme === 'sokme' && oynatma.adim > 0))
+  const oynatmaAktif = !!s.kayit && ((sekme === 'takma' && oynatma.adim < n) || (sekme === 'sokme' && oynatma.adim > 0))
   const baslikSoluk = oynatmaAktif || (!s.kayit && kameraAci === 'tezgah') || patlatma > 0.45
 
   return (
@@ -288,6 +339,7 @@ export default function App() {
       >
         <div className="sahne-alani">
           <Sahne
+            silah={silah}
             tip={sekme}
             adimlar={degerlendirme?.adimlar}
             ilerleme={oynatma.ilerleme}
@@ -308,6 +360,7 @@ export default function App() {
         </div>
 
         <VitrinBaslik
+          silah={silah}
           tip={sekme}
           kaplama={kaplama}
           degerlendirme={degerlendirme}
@@ -319,6 +372,8 @@ export default function App() {
         />
 
         <UstBar
+          silah={silah}
+          onSilah={silahDegistir}
           sekme={sekme}
           onSekme={sekmeDegistir}
           ayarAcik={ayarAcik}
@@ -340,14 +395,15 @@ export default function App() {
           acik={gorunenAyar}
           onKapat={() => setAyarAcik(false)}
           form={s.form}
-          onForm={(form) => guncelle(sekme, { form })}
+          onForm={(form) => guncelle(silah.id, sekme, { form })}
           onCalistir={calistir}
-          onAyar={(ayar) => guncelle(sekme, { form: { ...ayar } })}
+          onAyar={(ayar) => guncelle(silah.id, sekme, { form: { ...ayar } })}
           calisiyor={s.calisiyor}
-          ayarlar={{ iyi: IYI_AYAR, kotu: KOTU_AYAR }}
+          ayarlar={hazirAyarlar}
         />
 
         <SonucPaneli
+          silah={silah}
           acik={gorunenSonuc}
           onKapat={() => setSonucAcik(false)}
           tip={sekme}
@@ -358,22 +414,24 @@ export default function App() {
           kiyasSayisi={kiyas.length}
           onKiyasAc={kiyasAc}
           anlik={!!onizleme}
-          kartAnahtari={`${sekme}-${s.calismaNo}`}
+          kartAnahtari={`${silah.id}-${sekme}-${s.calismaNo}`}
           onGit={adimaGit}
           onSecili={setSeciliParca}
         />
 
         <ParcaKarti
+          silah={silah}
           parcaIndeks={odakParca}
           tip={sekme}
           adimlar={degerlendirme?.adimlar}
           onKapat={() => setOdakParca(null)}
-          onYakinlas={() => setParcaOdakTetik((n) => n + 1)}
+          onYakinlas={() => setParcaOdakTetik((k) => k + 1)}
           onAdimaGit={adimaGit}
           sagPay={sagPay}
         />
 
         <VitrinCubugu
+          silah={silah}
           kameraAci={kameraAci}
           onKameraAci={kameraSec}
           onKameraSifirla={kameraSifirla}
@@ -396,6 +454,7 @@ export default function App() {
           <div className="alt-yigin">
             {s.kayit && (
               <OynatmaKontrolleri
+                silah={silah}
                 tip={sekme}
                 oynatma={{
                   ...oynatma,
@@ -413,12 +472,13 @@ export default function App() {
               />
             )}
             <AltPanel
+              silah={silah}
               tip={sekme}
               kayit={s.kayit}
               iterasyon={s.iterasyon}
               onIterasyon={iterasyonSec}
               kiyas={kiyas}
-              onTemizle={() => guncelle(sekme, { kiyas: [] })}
+              onTemizle={() => guncelle(silah.id, sekme, { kiyas: [] })}
               acik={cekmeceAcik}
               onAcik={setCekmeceAcik}
               sekme={altSekme}

@@ -85,17 +85,18 @@ describe('pozlariHesapla', () => {
 
 describe('masaKonumlari', () => {
   it('parçalar üst üste binmez', () => {
-    const boyutlar = Array.from({ length: 21 }, (_, i) => [20 + i * 7, 10 + (i % 5) * 6, 8])
+    const adet = 24
+    const boyutlar = Array.from({ length: adet }, (_, i) => [20 + i * 7, 10 + (i % 5) * 6, 8])
     const konumlar = masaKonumlari({
       boyutlar,
       merkezX: 0,
       ustY: 0,
       z: 0,
-      satirGenisligi: 330,
+      satirGenisligi: 380,
       bosluk: 6,
     })
-    for (let a = 0; a < 21; a++) {
-      for (let b = a + 1; b < 21; b++) {
+    for (let a = 0; a < adet; a++) {
+      for (let b = a + 1; b < adet; b++) {
         const xCakisma =
           Math.abs(konumlar[a][0] - konumlar[b][0]) < (boyutlar[a][0] + boyutlar[b][0]) / 2
         const yCakisma =
@@ -144,10 +145,10 @@ describe('hareket yardimcilari', () => {
   })
 
   it('patlatma pozu: 0 oraninda dinlenmede, 1 oraninda eksen boyunca acilir', () => {
-    expect(patlatmaPozu([10, 20, 0], 'muzzle_brake', 100, 0)).toEqual([10, 20, 0])
-    const acik = patlatmaPozu([10, 20, 0], 'muzzle_brake', 100, 1)
+    expect(patlatmaPozu([10, 20, 0], 'suppressor', 100, 0)).toEqual([10, 20, 0])
+    const acik = patlatmaPozu([10, 20, 0], 'suppressor', 100, 1)
     expect(acik[0]).toBeGreaterThan(40)
-    expect(acik[1]).toBe(20)
+    expect(acik[1]).toBe(22)
     expect(patlatmaPozu([10, 20, 0], 'receiver', 100, 1)).toEqual([10, 20, 0])
   })
 

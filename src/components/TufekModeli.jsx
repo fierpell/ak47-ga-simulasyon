@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Outlines, Trail, useGLTF } from '@react-three/drei'
 import { BufferAttribute, BufferGeometry, Color, Line as ThreeLine, LineDashedMaterial, MathUtils, Vector3 } from 'three'
-import { ASAMALAR, PARCALAR, SABITLER } from '../data/parcalar.js'
+import { SABITLER, SILAHLAR, VARSAYILAN_SILAH_ID } from '../data/silahlar.js'
 import { kucukHarf, yuvaAdi } from '../bicim.js'
 import { modeliHazirla } from '../sahne/model.js'
 import {
@@ -30,7 +30,7 @@ import {
 import { KAPLAMALAR, TEMALAR } from '../sahne/temalar.js'
 import Ortam from '../sahne/Ortam.jsx'
 
-export const MODEL_YOLU = '/models/ak47.glb'
+export const MODEL_YOLU = '/models/m249.glb'
 
 const ZUMRUT = new Color('#10b981')
 const KIRMIZI = new Color('#ff4655')
@@ -71,7 +71,7 @@ function cezaSatirlari(adim, tip) {
 }
 
 function durumKur(model) {
-  const n = PARCALAR.length
+  const n = model.parcalar.length
   const eksenKonum = new BufferAttribute(new Float32Array(n * 6), 3)
   const eksenGeo = new BufferGeometry()
   eksenGeo.setAttribute('position', eksenKonum)
@@ -146,6 +146,7 @@ function durumKur(model) {
 }
 
 export default function TufekModeli({
+  silah = SILAHLAR[VARSAYILAN_SILAH_ID],
   tip,
   adimlar,
   ilerleme,
@@ -165,9 +166,14 @@ export default function TufekModeli({
   panelPay = { sol: 0, sag: 0, ust: 64, alt: 130 },
   parcaOdakTetik = 0,
 }) {
-  const { scene } = useGLTF(MODEL_YOLU)
+  const parcalarVeri = silah.parcalar
+  const asamalarVeri = silah.asamalar
+  const { scene } = useGLTF(silah.modelYolu)
   const { camera, size, gl } = useThree()
-  const model = useMemo(() => modeliHazirla(scene, gl.capabilities.getMaxAnisotropy()), [scene, gl])
+  const model = useMemo(
+    () => modeliHazirla(scene, gl.capabilities.getMaxAnisotropy(), parcalarVeri, silah.masaSatir),
+    [scene, gl, parcalarVeri, silah.masaSatir],
+  )
   const d = useMemo(() => durumKur(model), [model])
   const [aktifBilgi, setAktifBilgi] = useState({ idx: -1, durum: 'dogru' })
   const [tepsiAcik, setTepsiAcik] = useState(false)
@@ -189,12 +195,12 @@ export default function TufekModeli({
   const vurguRenk = useMemo(() => new Color(temaVeri.vurgu), [temaVeri.vurgu])
 
   const adimMap = useMemo(() => {
-    const dizi = PARCALAR.map(() => null)
+    const dizi = parcalarVeri.map(() => null)
     adimlar?.forEach((a, k) => {
-      dizi[a.parca] = { ...a, sira: k + 1 }
+      if (a.parca < dizi.length) dizi[a.parca] = { ...a, sira: k + 1 }
     })
     return dizi
-  }, [adimlar])
+  }, [adimlar, parcalarVeri])
 
   const payOrani = useMemo(
     () => ({
@@ -213,8 +219,8 @@ export default function TufekModeli({
 
   const hedefYerlesimHesapla = (mod, pOran) => {
     const enBoy = size.width / Math.max(1, size.height)
-    const ayar = ACI_AYARLARI[mod] ?? ACI_AYARLARI.vitrin
-    const kutu = aciKutusu(model, mod, pOran)
+    const ayar = mod === 'vitrin' ? (silah.vitrinAci ?? ACI_AYARLARI.vitrin) : (ACI_AYARLARI[mod] ?? silah.vitrinAci ?? ACI_AYARLARI.vitrin)
+    const kutu = aciKutusu(model, mod, pOran, silah.patlatmaPay)
     return kameraYerlesimi(kutu, camera.fov, enBoy, {
       ...ayar,
       ...payOrani,
@@ -223,15 +229,18 @@ export default function TufekModeli({
 
   useEffect(() => {
     const renk = BAZ_RENK.set(kaplamaVeri.renk)
+    const envCarpan = silah.envCarpan ?? 1
+    const puruzTaban = silah.puruzTaban ?? 0.14
     model.parcalar.forEach((p) => {
       p.materyaller.forEach((m) => {
+        if (m.userData.camMi || m.userData.nisangahMi) return
         if (m.userData.bazRenk) m.color.copy(m.userData.bazRenk).multiply(renk)
-        m.roughness = MathUtils.clamp(m.userData.bazPuruz * kaplamaVeri.puruzCarpan, 0.14, 1)
-        m.envMapIntensity = kaplamaVeri.env
+        m.roughness = MathUtils.clamp(m.userData.bazPuruz * kaplamaVeri.puruzCarpan, puruzTaban, 1)
+        m.envMapIntensity = kaplamaVeri.env * envCarpan
         m.needsUpdate = true
       })
     })
-  }, [model, kaplamaVeri])
+  }, [model, kaplamaVeri, silah.envCarpan, silah.puruzTaban])
 
   useEffect(() => {
     if (!ilkKuruldu.current) {
@@ -292,13 +301,13 @@ export default function TufekModeli({
   useEffect(() => {
     const kok = katman.current
     if (!kok) return undefined
-    const kur = katmanKur(kok, PARCALAR)
+    const kur = katmanKur(kok, parcalarVeri)
     d.katman = kur
     return () => {
       kur.temizle()
       d.katman = null
     }
-  }, [katman, d])
+  }, [katman, d, parcalarVeri])
 
   useEffect(() => {
     ;[eksenNesne.current, d.okNesne, okKoni.current, hedefHalka.current, basHalka.current, ...halkaMeshleri.current].forEach(
@@ -354,7 +363,7 @@ export default function TufekModeli({
     const dt = Math.min(delta, 0.05)
     const zaman = state.clock.elapsedTime
     const il = ilerleme.current
-    const n = PARCALAR.length
+    const n = parcalarVeri.length
     const boy = model.boy
     const ic = icGrup.current
     const kamera = state.camera
@@ -454,7 +463,7 @@ export default function TufekModeli({
     poz.forEach((p, i) => {
       const s = d.parcalar[i]
       const parca = model.parcalar[i]
-      const pBilgi = PARCALAR[i]
+      const pBilgi = parcalarVeri[i]
       const hover = d.hover === i
       const secilmis = vurguluIndeks === i
       const odakBaska = odakParca !== null && odakParca !== undefined && odakParca !== i
@@ -463,8 +472,8 @@ export default function TufekModeli({
       let merkez = p.merkez
       const patlatmaUygula = yuvadaMi && patlatma > 0.002 && !herhangiAktif
       if (patlatmaUygula) {
-        const yuvaId = sonucVar && adimMap[i] && tip === 'takma' ? PARCALAR[adimMap[i].yuva].id : pBilgi.id
-        merkez = patlatmaPozu(p.merkez, yuvaId, boy, patlatma)
+        const yuvaId = sonucVar && adimMap[i] && tip === 'takma' ? parcalarVeri[adimMap[i].yuva].id : pBilgi.id
+        merkez = patlatmaPozu(p.merkez, yuvaId, boy, patlatma, silah.patlatmaOfset)
         patlatmaCizgiVar = true
       }
 
@@ -541,6 +550,24 @@ export default function TufekModeli({
       const yogunluk = (s.yog + parlama) * (odakBaska ? 0.35 : 1)
       const hedefOpak = odakBaska ? 0.32 : 1
       parca.materyaller.forEach((m) => {
+        if (m.userData.nisangahMi) {
+          if (m.userData.bazEmis) m.emissive.copy(m.userData.bazEmis)
+          m.emissiveIntensity = odakBaska ? 0.55 : 2.35
+          m.opacity = hedefOpak
+          return
+        }
+        if (m.userData.camMi) {
+          m.emissive.copy(CIKIS)
+          m.emissiveIntensity = yogunluk * 0.45
+          if (!m.transparent || m.depthWrite) {
+            m.transparent = true
+            m.depthWrite = false
+            m.needsUpdate = true
+          }
+          const camOpak = (m.userData.bazOpak ?? 0.24) * hedefOpak
+          m.opacity += (camOpak - m.opacity) * kk
+          return
+        }
         m.emissive.copy(CIKIS)
         m.emissiveIntensity = yogunluk
         const seffafOlsun = hedefOpak < 0.99
@@ -663,7 +690,7 @@ export default function TufekModeli({
           s.ly += (yer.ly - s.ly) * etiketSmooth
         }
         const adimKaydi = adimMap[i]
-        const metin = String(sonucVar && adimKaydi ? adimKaydi.sira : PARCALAR[i].no)
+        const metin = String(sonucVar && adimKaydi ? adimKaydi.sira : parcalarVeri[i].no)
         if (s.rozetMetin !== metin) {
           s.rozetMetin = metin
           rozet.textContent = metin
@@ -704,14 +731,14 @@ export default function TufekModeli({
       if (d.hover >= 0) {
         const s = d.parcalar[d.hover]
         const parca = model.parcalar[d.hover]
-        const pBilgi = PARCALAR[d.hover]
+        const pBilgi = parcalarVeri[d.hover]
         const ak = sonucVar ? adimMap[d.hover] : null
         const durumYazi =
           ak && tip === 'takma' && ak.yanlis
-            ? ` · Yanlış: ${kucukHarf(yuvaAdi(PARCALAR[ak.yuva].ad))}`
+            ? ` · Yanlış: ${kucukHarf(yuvaAdi(parcalarVeri[ak.yuva].ad))}`
             : ak && ak.ihlal
               ? ' · Sıra ihlali'
-              : ` · ${ASAMALAR[pBilgi.asama]}`
+              : ` · ${asamalarVeri[pBilgi.asama]}`
         const tamYazi = `#${String(pBilgi.no).padStart(2, '0')} ${pBilgi.ad}${durumYazi}`
         if (kt.ipucu.textContent !== tamYazi) kt.ipucu.textContent = tamYazi
         GECICI.set(s.konum.x, s.konum.y + parca.boyut.y * 0.5 + boy * 0.04, s.konum.z)
@@ -832,8 +859,8 @@ export default function TufekModeli({
         if (onde) {
           const metin =
             tip === 'takma'
-              ? `#${adim.adim}  ${PARCALAR[adim.parca].ad} → ${kucukHarf(yuvaAdi(PARCALAR[adim.yuva].ad))}`
-              : `#${adim.adim}  ${PARCALAR[adim.yuva].ad} sökülüyor`
+              ? `#${adim.adim}  ${parcalarVeri[adim.parca].ad} → ${kucukHarf(yuvaAdi(parcalarVeri[adim.yuva].ad))}`
+              : `#${adim.adim}  ${parcalarVeri[adim.yuva].ad} sökülüyor`
           if (kt.aktifEtiket.textContent !== metin) kt.aktifEtiket.textContent = metin
           kt.aktifEtiket.className = `sahne-aktif-etiket ${aktifDurum}`
           const x = MathUtils.clamp(NOKTA.x, panelPay.sol + 120, en - panelPay.sag - 120)
@@ -888,7 +915,7 @@ export default function TufekModeli({
           <group ref={icGrup} position={[-pivot.x, 0, -pivot.z]}>
             <primitive object={model.grup} />
 
-            {PARCALAR.map((p, i) => {
+            {parcalarVeri.map((p, i) => {
               const b = model.parcalar[i].boyut
               const alt = boy * 0.036
               return (
@@ -969,11 +996,13 @@ export default function TufekModeli({
         />
       )}
 
-      {seciliMeshler.map((m) => (
-        <Fragment key={m.uuid}>
-          {createPortal(<Outlines color={temaVeri.vurgu} thickness={2.6} toneMapped={false} />, m)}
-        </Fragment>
-      ))}
+      {seciliMeshler
+        .filter((m) => !m.material?.userData?.camMi && !m.material?.userData?.nisangahMi)
+        .map((m) => (
+          <Fragment key={m.uuid}>
+            {createPortal(<Outlines color={temaVeri.vurgu} thickness={2.6} toneMapped={false} />, m)}
+          </Fragment>
+        ))}
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { PARCALAR, SABITLER } from '../data/parcalar.js'
+import { PARCALAR, SABITLER, SILAHLAR } from '../data/parcalar.js'
 import { rastgeleUreteci, karistir } from './rng.js'
 import {
   pmx,
@@ -13,7 +13,7 @@ import { calistir } from './motor.js'
 import { logCsv } from './log.js'
 import { VARSAYILAN, KOTU_AYAR } from './varsayilanlar.js'
 
-const N = 21
+const N = PARCALAR.length
 const birim = Array.from({ length: N }, (_, i) => i)
 const TOHUMLAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
@@ -60,9 +60,9 @@ describe('değerlendirme', () => {
   const sokme = sokmeProblemi()
   const sira = topolojikSira()
 
-  it('takma: doğru yerleşim ve geçerli sıra 21 doğru, 0 ihlal verir', () => {
+  it('takma: doğru yerleşim ve geçerli sıra tüm parçaları doğru, 0 ihlal verir', () => {
     const sonuc = takma.degerlendir({ yerlesim: birim, sira })
-    expect(sonuc.dogruParca).toBe(21)
+    expect(sonuc.dogruParca).toBe(N)
     expect(sonuc.ihlal).toBe(0)
   })
 
@@ -73,11 +73,12 @@ describe('değerlendirme', () => {
     yerlesim[9] = 3
     const sonuc = takma.degerlendir({ yerlesim, sira })
     expect(sonuc.fitness).toBe(temel.fitness + 2 * SABITLER.YANLIS_YUVA)
-    expect(sonuc.dogruParca).toBe(19)
+    expect(sonuc.dogruParca).toBe(N - 2)
   })
 
   it('takma: namlu gövdeden önce takılırsa ihlal oluşur', () => {
-    const ters = [1, 0, ...sira.filter((y) => y !== 0 && y !== 1)]
+    const namlu = PARCALAR.findIndex((p) => p.id === 'barrel')
+    const ters = [namlu, 0, ...sira.filter((y) => y !== 0 && y !== namlu)]
     expect(takma.degerlendir({ yerlesim: birim, sira: ters }).ihlal).toBeGreaterThanOrEqual(1)
   })
 
@@ -85,7 +86,7 @@ describe('değerlendirme', () => {
     const ters = sira.slice().reverse()
     const iyi = sokme.degerlendir({ sira: ters })
     expect(iyi.ihlal).toBe(0)
-    expect(iyi.dogruParca).toBe(21)
+    expect(iyi.dogruParca).toBe(N)
     const kotu = sokme.degerlendir({ sira })
     expect(kotu.ihlal).toBeGreaterThan(0)
   })
@@ -111,14 +112,14 @@ describe('motor', () => {
     expect(satirlar).toHaveLength(5)
   })
 
-  it('takmada varsayılan ayar çoğu tohumda 21 doğru ve 0 ihlale ulaşır', () => {
+  it('takmada varsayılan ayar çoğu tohumda tüm parçaları doğru ve 0 ihlalle yerleştirir', () => {
     const problem = takmaProblemi()
     let basarili = 0
     for (const tohum of TOHUMLAR) {
       const sonuc = calistir(problem, { ...VARSAYILAN, tohum })
       const son = sonuc.gecmis[sonuc.gecmis.length - 1]
-      if (son.dogruParca === 21 && son.ihlal === 0) basarili++
-      expect(sonuc.gecmis[5].dogruParca).toBeLessThan(21)
+      if (son.dogruParca === N && son.ihlal === 0) basarili++
+      expect(sonuc.gecmis[5].dogruParca).toBeLessThan(N)
     }
     expect(basarili).toBeGreaterThanOrEqual(8)
   })
@@ -146,5 +147,45 @@ describe('motor', () => {
   it('varsayılan ayarla tek çalıştırma 500 ms altındadır', () => {
     const sonuc = calistir(takmaProblemi(), VARSAYILAN)
     expect(sonuc.sureMs).toBeLessThan(500)
+  })
+
+  it('AK-47 (21 parça) DAG ve GA yakınsaması da sağlamdır', () => {
+    const ak = SILAHLAR.ak47
+    const akN = ak.parcalar.length
+    expect(akN).toBe(21)
+    const pTakma = takmaProblemi(ak.parcalar, SABITLER)
+    const pSokme = sokmeProblemi(ak.parcalar, SABITLER)
+    const akCfg = { ...VARSAYILAN, ...ak.varsayilan }
+    const rt = calistir(pTakma, akCfg)
+    const rs = calistir(pSokme, akCfg)
+    expect(rt.enIyi.sonuc.dogruParca).toBe(akN)
+    expect(rt.enIyi.sonuc.ihlal).toBe(0)
+    expect(rs.enIyi.sonuc.ihlal).toBe(0)
+    expect(Object.keys(ak.patlatmaOfset)).toHaveLength(akN)
+    expect(Object.keys(ak.yonelme)).toHaveLength(akN)
+  })
+
+  it('M249 SAW (24 parça) tüm parça ofset ve yönelme eşlemeleri tamdır', () => {
+    const m = SILAHLAR.m249
+    expect(m.parcalar).toHaveLength(24)
+    for (const p of m.parcalar) {
+      expect(m.patlatmaOfset[p.id]).toHaveLength(3)
+      expect(m.yonelme[p.id]).toBeTruthy()
+    }
+  })
+
+  it('SILVER STRIKE ESTOC (24 parça) DAG, ofset, yönelme ve GA yakınsaması sağlamdır', () => {
+    const es = SILAHLAR.estoc
+    expect(es.parcalar).toHaveLength(24)
+    for (const p of es.parcalar) {
+      expect(es.patlatmaOfset[p.id]).toHaveLength(3)
+      expect(es.yonelme[p.id]).toBeTruthy()
+    }
+    const cfg = { ...VARSAYILAN, ...es.varsayilan }
+    const rt = calistir(takmaProblemi(es.parcalar, SABITLER), cfg)
+    const rs = calistir(sokmeProblemi(es.parcalar, SABITLER), cfg)
+    expect(rt.enIyi.sonuc.dogruParca).toBe(24)
+    expect(rt.enIyi.sonuc.ihlal).toBe(0)
+    expect(rs.enIyi.sonuc.ihlal).toBe(0)
   })
 })

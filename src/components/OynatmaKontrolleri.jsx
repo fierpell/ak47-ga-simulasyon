@@ -1,12 +1,10 @@
 import { motion } from 'motion/react'
-import { PARCALAR } from '../data/parcalar.js'
 import { adimDurumu, kucukHarf, yonelme } from '../bicim.js'
 import Segment from './Segment.jsx'
 import IterasyonSecici from './IterasyonSecici.jsx'
 import { giris } from './giris.js'
 
 const HIZLAR = [0.5, 1, 2, 4].map((h) => ({ deger: h, etiket: `${String(h).replace('.', ',')}×` }))
-const N = PARCALAR.length
 
 function Ikon({ ad }) {
   const yollar = {
@@ -37,17 +35,21 @@ function Ikon({ ad }) {
   )
 }
 
-function adimMetni(tip, sonucVar, adimNo, adim) {
+function adimMetni(tip, sonucVar, adimNo, adim, silah) {
   if (!sonucVar) return 'Sonuç bekleniyor'
   if (adimNo === 0 || !adim) return tip === 'takma' ? 'Montaj başlamadı' : 'Söküm başlamadı'
-  const parca = PARCALAR[adim.yuva]
+  const parca = silah.parcalar[adim.yuva]
+  if (!parca) return ''
   if (tip === 'takma') {
-    return adim.yanlis ? `${yonelme(parca)} yanlış parça takılıyor` : `${yonelme(parca)} takılıyor`
+    return adim.yanlis
+      ? `${yonelme(parca, silah.yonelme)} yanlış parça takılıyor`
+      : `${yonelme(parca, silah.yonelme)} takılıyor`
   }
   return `${kucukHarf(parca.ad)} sökülüyor`
 }
 
 export default function OynatmaKontrolleri({
+  silah,
   tip,
   oynatma,
   sonucVar,
@@ -57,6 +59,7 @@ export default function OynatmaKontrolleri({
   iterasyon,
   onIterasyon,
 }) {
+  const n = silah.parcalar.length
   const aktif = oynatma.adim - 1
   const adim = adimlar?.[aktif]
 
@@ -98,7 +101,7 @@ export default function OynatmaKontrolleri({
 
       <div className="dock-orta">
         <div className="noktalar" role="group" aria-label="Adımlar">
-          {Array.from({ length: N }, (_, i) => {
+          {Array.from({ length: n }, (_, i) => {
             const a = adimlar?.[i]
             const oynandi = sonucVar && i <= aktif
             const durum = oynandi && a ? adimDurumu(a) : 'bos'
@@ -121,9 +124,9 @@ export default function OynatmaKontrolleri({
         <div className="dock-alt">
           <p className="adim-bilgi" aria-live="polite">
             <strong>
-              Adım {sonucVar ? oynatma.adim : 0}/{N}
+              Adım {sonucVar ? oynatma.adim : 0}/{n}
             </strong>
-            : {adimMetni(tip, sonucVar, oynatma.adim, adim)}
+            : {adimMetni(tip, sonucVar, oynatma.adim, adim, silah)}
           </p>
           <Segment
             ad="hiz"

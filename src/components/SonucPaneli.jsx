@@ -1,5 +1,4 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { PARCALAR } from '../data/parcalar.js'
 import { sayiYaz } from '../bicim.js'
 import SayacSayi from './SayacSayi.jsx'
 import SlotHaritasi from './SlotHaritasi.jsx'
@@ -47,21 +46,22 @@ function Fark({ oncekiSure, simdiSure, kiyasSayisi, onKiyasAc }) {
   )
 }
 
-function Bos() {
+function Bos({ silah }) {
   return (
     <div className="bos-hal">
-      <div className="bos-izgara" aria-hidden="true">
-        {PARCALAR.map((p) => (
+      <div className="bos-izgara" style={{ gridTemplateColumns: `repeat(${silah.slotSutun}, 1fr)` }} aria-hidden="true">
+        {silah.parcalar.map((p) => (
           <span key={p.id} className="slot bos" />
         ))}
       </div>
       <h3>Algoritma henüz çalışmadı</h3>
-      <p>Sol panelden parametreleri seçip Çalıştır&apos;a bas; 21 parçanın en kısa sırası burada adım adım açılacak.</p>
+      <p>Sol panelden parametreleri seçip Çalıştır&apos;a bas; {silah.parcalar.length} parçanın en kısa sırası burada adım adım açılacak.</p>
     </div>
   )
 }
 
 export default function SonucPaneli({
+  silah,
   acik,
   onKapat,
   tip,
@@ -98,7 +98,7 @@ export default function SonucPaneli({
             </button>
           </div>
           {!degerlendirme ? (
-            <Bos />
+            <Bos silah={silah} />
           ) : (
             <motion.div
               key={kartAnahtari}
@@ -121,6 +121,7 @@ export default function SonucPaneli({
               </div>
 
               <SlotHaritasi
+                silah={silah}
                 tip={tip}
                 adimlar={degerlendirme.adimlar}
                 oynanan={oynatma.adim}
@@ -133,8 +134,8 @@ export default function SonucPaneli({
                 {tip === 'takma' && (
                   <Cip
                     etiket="Doğru"
-                    deger={`${degerlendirme.dogruParca}/${PARCALAR.length}`}
-                    uyari={degerlendirme.dogruParca < PARCALAR.length}
+                    deger={`${degerlendirme.dogruParca}/${silah.parcalar.length}`}
+                    uyari={degerlendirme.dogruParca < silah.parcalar.length}
                   />
                 )}
                 <Cip etiket="İhlal" deger={degerlendirme.ihlal} uyari={degerlendirme.ihlal > 0} />
@@ -144,7 +145,7 @@ export default function SonucPaneli({
                 <Cip etiket="En iyi nesil" deger={`${calisma.enIyiyeUlasilanIterasyon}.`} />
               </div>
 
-              <AdimListesi tip={tip} adimlar={degerlendirme.adimlar} aktif={aktif} onGit={onGit} onSecili={onSecili} />
+              <AdimListesi silah={silah} tip={tip} adimlar={degerlendirme.adimlar} aktif={aktif} onGit={onGit} onSecili={onSecili} />
             </motion.div>
           )}
         </motion.aside>

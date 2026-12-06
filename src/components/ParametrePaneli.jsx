@@ -62,7 +62,7 @@ export default function ParametrePaneli({ acik, onKapat, form, onForm, onCalisti
             <div className="hazir-ayarlar">
               <button type="button" className="ayar-karti" onClick={() => onAyar(ayarlar.iyi)} disabled={calisiyor}>
                 <strong>İyi ayar</strong>
-                <span>150 iter · doğru montaj</span>
+                <span>{ayarlar.iyi.iterasyon} iter · doğru montaj</span>
               </button>
               <button type="button" className="ayar-karti kotu" onClick={() => onAyar(ayarlar.kotu)} disabled={calisiyor}>
                 <strong>Kötü ayar</strong>

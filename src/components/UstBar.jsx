@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { SILAH_LISTESI } from '../data/silahlar.js'
 import { sayiYaz } from '../bicim.js'
 import Segment from './Segment.jsx'
 import { giris } from './giris.js'
@@ -8,7 +9,33 @@ const SEKMELER = [
   { deger: 'sokme', etiket: 'Sökme' },
 ]
 
+function SilahSecici({ silah, onSilah }) {
+  return (
+    <div className="silah-secici" role="radiogroup" aria-label="Silah seçimi">
+      {SILAH_LISTESI.map((s) => {
+        const aktif = s.id === silah.id
+        return (
+          <button
+            key={s.id}
+            type="button"
+            role="radio"
+            aria-checked={aktif}
+            className={aktif ? 'silah-dugme aktif' : 'silah-dugme'}
+            title={`${s.ad} · ${s.sinif} (${s.parcalar.length} parça)`}
+            onClick={() => onSilah(s.id)}
+          >
+            <span className="silah-ad">{s.kisa}</span>
+            <span className="silah-adet">{s.parcalar.length}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 export default function UstBar({
+  silah,
+  onSilah,
   sekme,
   onSekme,
   ayarAcik,
@@ -26,8 +53,9 @@ export default function UstBar({
     return (
       <header className="ust-bar inceleme-bar">
         <div className="ust-kimlik minimal">
-          <span className="marka">47</span>
+          <span className="marka">{silah.rozet}</span>
           <span className="minimal-yazi">İNCELEME MODU</span>
+          <SilahSecici silah={silah} onSilah={onSilah} />
         </div>
         <button type="button" className="esc-dugme" onClick={() => onInceleme(false)} title="İnceleme modundan çık (Esc)">
           <span className="esc-tus">ESC</span>
@@ -41,14 +69,17 @@ export default function UstBar({
 
   return (
     <motion.header className="ust-bar" {...giris(0)}>
-      <div className="ust-kimlik">
-        <span className="marka" aria-hidden="true">
-          47
-        </span>
-        <div className="ust-baslik">
-          <h1>AK-47 Cephanelik</h1>
-          <p>Genetik algoritma · 21 parça</p>
+      <div className="ust-sol">
+        <div className="ust-kimlik">
+          <span className="marka" aria-hidden="true">
+            {silah.rozet}
+          </span>
+          <div className="ust-baslik">
+            <h1>{silah.baslik}</h1>
+            <p>Genetik algoritma · {silah.parcalar.length} parça</p>
+          </div>
         </div>
+        <SilahSecici silah={silah} onSilah={onSilah} />
       </div>
 
       <div className="ust-orta">

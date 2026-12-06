@@ -10,9 +10,6 @@ const SEKMELER = [
   { anahtar: 'kiyas', etiket: 'Kıyaslama' },
 ]
 
-const ATIF_ADRESI =
-  'https://sketchfab.com/3d-models/ak-47-kalashnikov-assault-rifle-f73faf9b45114f6983433fba1ebf3c93'
-
 const yukseklikHesapla = () => Math.round(Math.min(310, Math.max(190, window.innerHeight * 0.3)))
 
 function useYukseklik() {
@@ -26,6 +23,7 @@ function useYukseklik() {
 }
 
 export default function AltPanel({
+  silah,
   tip,
   kayit,
   iterasyon,
@@ -97,11 +95,11 @@ export default function AltPanel({
           <span><kbd>R</kbd> Sıfırla</span>
         </div>
         <p className="atif">
-          AK-47 · Harri Snellman,{' '}
-          <a href={ATIF_ADRESI} target="_blank" rel="noreferrer">
+          {silah.atifAd},{' '}
+          <a href={silah.atifUrl} target="_blank" rel="noreferrer">
             Sketchfab
           </a>{' '}
-          (CC BY 4.0)
+          ({silah.atifLisans ?? 'CC BY 4.0'})
         </p>
       </div>
       <AnimatePresence initial={false}>
@@ -120,13 +118,13 @@ export default function AltPanel({
                   gecmis={sonuc?.gecmis}
                   secili={iterasyon}
                   onSec={onIterasyon}
-                  anahtar={`${tip}-${calismaNo}`}
+                  anahtar={`${silah.id}-${tip}-${calismaNo}`}
                 />
               )}
               {sekme === 'log' && (
-                <LogTablosu sonuc={sonuc} problem={kayit?.problem} secili={iterasyon} onSec={onIterasyon} />
+                <LogTablosu silah={silah} sonuc={sonuc} problem={kayit?.problem} secili={iterasyon} onSec={onIterasyon} />
               )}
-              {sekme === 'kiyas' && <KiyasTablosu satirlar={kiyas} tip={tip} onTemizle={onTemizle} />}
+              {sekme === 'kiyas' && <KiyasTablosu silah={silah} satirlar={kiyas} tip={tip} onTemizle={onTemizle} />}
             </div>
           </motion.div>
         )}
