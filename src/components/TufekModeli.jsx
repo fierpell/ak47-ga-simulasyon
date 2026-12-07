@@ -30,7 +30,7 @@ import {
 import { KAPLAMALAR, TEMALAR } from '../sahne/temalar.js'
 import Ortam from '../sahne/Ortam.jsx'
 
-export const MODEL_YOLU = '/models/m249.glb'
+export const MODEL_YOLU = './models/m249.glb'
 
 const ZUMRUT = new Color('#10b981')
 const KIRMIZI = new Color('#ff4655')
